@@ -584,7 +584,7 @@ function ResellersTab() {
                 <Pencil className="w-4 h-4 text-gray-300" />
               </button>
               <button
-                onClick={() => { if (confirm(`Delete ${r.username}?`)) setState((s) => ({ ...s, resellers: s.resellers.filter((x) => x.id !== r.id) })); }}
+                onClick={() => { if (confirm(t("a_confirmDelete", { name: r.username }))) setState((s) => ({ ...s, resellers: s.resellers.filter((x) => x.id !== r.id) })); }}
                 className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}
               >
                 <Trash2 className="w-4 h-4 text-red-400" />
