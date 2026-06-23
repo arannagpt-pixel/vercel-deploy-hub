@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  DollarSign, ShoppingBag, Package, Users, Plus, Trash2, Pencil, Bell, X, Key, Settings, Check,
+  DollarSign, ShoppingBag, Package, Users, Plus, Trash2, Pencil, Bell, X, Key, Settings, Check, Clock, Tag,
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtDate, nextId, type Product, type Plan, type Reseller } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
@@ -203,7 +203,10 @@ function ProductsTab() {
               <div className="min-w-0">
                 <div className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#00d4aa" }}>{p.game}</div>
                 <div className="text-sm font-bold text-white truncate">{p.name}</div>
-                <div className="text-xs text-gray-500">{p.plans.length} plan{p.plans.length === 1 ? "" : "s"}</div>
+                <div className="flex items-center gap-3 mt-0.5">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><Package className="w-3 h-3" /> {p.plans.length} variants</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><Key className="w-3 h-3" /> {p.plans.reduce((a, x) => a + x.keys.length, 0)} keys</span>
+                </div>
                 <select
                   value={p.status}
                   onChange={(e) => {
@@ -333,51 +336,141 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
   const remove = (id: number) => onChange(plans.filter((p) => p.id !== id));
   const add = () => {
     const days = 1;
-    onChange([
-      ...plans,
-      { id: nextId(), durationDays: days, label: `${days} Day`, costPrice: 0, resellerPrice: 0, stock: 0, keys: [] },
-    ]);
+    const np: Plan = { id: nextId(), durationDays: days, label: `${days} Day`, costPrice: 0, resellerPrice: 0, stock: 0, keys: [] };
+    onChange([...plans, np]);
+    setEditPlan(np);
   };
-  const [keysFor, setKeysFor] = useState<Plan | null>(null);
+  const [keysFor, setKeysFor] = useState<{ plan: Plan; title: string } | null>(null);
+  const [editPlan, setEditPlan] = useState<Plan | null>(null);
+
   return (
     <div className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}>
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-black uppercase tracking-widest text-gray-400">Plans</span>
-        <button type="button" onClick={add} className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 h-7 rounded-md" style={{ background: "rgba(0,212,170,0.12)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.3)" }}>
-          <Plus className="w-3 h-3" /> Add plan
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-xs font-black uppercase tracking-widest text-gray-400">Duration Variants</span>
+        <button type="button" onClick={add} className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-widest px-3 h-8 rounded-lg" style={goldBtn}>
+          <Plus className="w-3.5 h-3.5" /> Add Variant
         </button>
       </div>
-      <div className="space-y-2">
-        {plans.map((p) => (
-          <div key={p.id} className="rounded-lg p-2" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.05)" }}>
-            <div className="grid grid-cols-2 gap-2">
-              <MiniInput label="Days" value={p.label} onChange={(x) => update(p.id, { label: x, durationDays: parseInt(x) || p.durationDays })} />
-              <MiniInput label="Cost" type="number" value={String(p.costPrice)} onChange={(x) => update(p.id, { costPrice: parseFloat(x) || 0 })} />
-              <MiniInput label="Sell" type="number" value={String(p.resellerPrice)} onChange={(x) => update(p.id, { resellerPrice: parseFloat(x) || 0 })} />
-              <div className="col-span-2 flex items-center gap-2 pt-1">
-                <button type="button" onClick={() => setKeysFor(p)} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(74,222,128,0.08)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>
-                  <Key className="w-3.5 h-3.5" /> Keys ({p.keys.length})
+      <div className="space-y-3">
+        {plans.map((p) => {
+          const sell = p.resellerPrice;
+          const profit = +(p.resellerPrice - p.costPrice).toFixed(2);
+          return (
+            <div key={p.id} className="rounded-xl p-3" style={{ background: "#11151c", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="flex items-start gap-2">
+                <div className="h-9 w-9 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.35)" }}>
+                  <Clock className="w-4 h-4" style={{ color: "#f59e0b" }} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-bold text-white">{p.label || `${p.durationDays} day`}</div>
+                  <div className="text-[11px] text-gray-500">{p.keys.length} keys available</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2 mt-3">
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.3)" }}>Cost ${p.costPrice.toFixed(2)}</div>
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(34,197,94,0.08)", color: "#4ade80", border: "1px solid rgba(34,197,94,0.3)" }}>Profit ${profit.toFixed(2)}</div>
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(245,158,11,0.08)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.35)" }}>Sell ${sell.toFixed(2)}</div>
+              </div>
+              <div className="flex items-center gap-2 mt-3">
+                <button type="button" onClick={() => setKeysFor({ plan: p, title: `Keys — ${p.label}` })} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(74,222,128,0.08)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>
+                  <Key className="w-3.5 h-3.5" /> Keys
                 </button>
-                <button type="button" onClick={() => remove(p.id)} className="h-9 px-3 rounded-md text-[10px] font-bold uppercase tracking-widest" style={{ background: "rgba(239,68,68,0.1)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.25)" }}>
-                  Remove
+                <button type="button" onClick={() => setKeysFor({ plan: p, title: `Codes — ${p.label}` })} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(168,85,247,0.08)", color: "#c084fc", border: "1px solid rgba(168,85,247,0.3)" }}>
+                  <Tag className="w-3.5 h-3.5" /> Codes
+                </button>
+                <button type="button" onClick={() => setEditPlan(p)} className="h-9 w-9 rounded-md flex items-center justify-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
+                  <Pencil className="w-4 h-4 text-gray-300" />
+                </button>
+                <button type="button" onClick={() => remove(p.id)} className="h-9 w-9 rounded-md flex items-center justify-center" style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)" }}>
+                  <Trash2 className="w-4 h-4 text-red-400" />
                 </button>
               </div>
             </div>
-          </div>
-        ))}
-        {plans.length === 0 && <div className="text-center py-3 text-[11px] text-gray-500">No plans. Add one.</div>}
+          );
+        })}
+        {plans.length === 0 && <div className="text-center py-4 text-[11px] text-gray-500">No variants. Add one.</div>}
       </div>
       {keysFor && (
-        <Modal onClose={() => setKeysFor(null)} title={`Keys — ${keysFor.label}`}>
+        <Modal onClose={() => setKeysFor(null)} title={keysFor.title}>
           <KeysEditor
-            keys={keysFor.keys}
+            keys={keysFor.plan.keys}
             onSave={(newKeys) => {
-              update(keysFor.id, { keys: newKeys, stock: newKeys.length });
+              update(keysFor.plan.id, { keys: newKeys, stock: newKeys.length });
               setKeysFor(null);
             }}
           />
         </Modal>
       )}
+      {editPlan && (
+        <Modal onClose={() => setEditPlan(null)} title="Edit Variant">
+          <VariantForm
+            value={editPlan}
+            onSave={(v) => {
+              update(v.id, v);
+              setEditPlan(null);
+            }}
+            onCancel={() => setEditPlan(null)}
+          />
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Plan) => void; onCancel: () => void }) {
+  const [days, setDays] = useState(String(value.durationDays || 1));
+  const [cost, setCost] = useState(String(value.costPrice));
+  const [profit, setProfit] = useState(String(+(value.resellerPrice - value.costPrice).toFixed(2)));
+  const dN = parseInt(days) || 1;
+  const cN = parseFloat(cost) || 0;
+  const pN = parseFloat(profit) || 0;
+  const sell = +(cN + pN).toFixed(2);
+  const save = () => {
+    onSave({
+      ...value,
+      durationDays: dN,
+      label: `${dN} ${dN === 1 ? "Day" : "Days"}`,
+      costPrice: cN,
+      resellerPrice: sell,
+    });
+  };
+  return (
+    <div className="space-y-4">
+      <div>
+        <label className="block text-xs font-semibold mb-1.5 text-gray-200">Duration (days) <span className="text-amber-400">*</span></label>
+        <input type="number" min={1} value={days} onChange={(e) => setDays(e.target.value)}
+          className="w-full h-12 px-4 rounded-xl text-sm outline-none"
+          style={{ background: "#0d1117", border: "1.5px solid rgba(245,158,11,0.5)", color: "#e2e8f0" }} />
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5 text-gray-200"><span className="h-2 w-2 rounded-full" style={{ background: "#f87171" }} /> Cost ($) <span className="text-amber-400">*</span></label>
+          <input type="number" step="0.01" value={cost} onChange={(e) => setCost(e.target.value)}
+            className="w-full h-12 px-4 rounded-xl text-sm outline-none"
+            style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }} />
+          <div className="text-[11px] text-gray-500 mt-1">Your purchase cost</div>
+        </div>
+        <div>
+          <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5 text-gray-200"><span className="h-2 w-2 rounded-full" style={{ background: "#4ade80" }} /> Profit ($) <span className="text-amber-400">*</span></label>
+          <input type="number" step="0.01" value={profit} onChange={(e) => setProfit(e.target.value)}
+            className="w-full h-12 px-4 rounded-xl text-sm outline-none"
+            style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }} />
+          <div className="text-[11px] text-gray-500 mt-1">Your margin / earning</div>
+        </div>
+      </div>
+      <div className="rounded-xl p-3 flex items-center justify-between" style={{ background: "rgba(245,158,11,0.05)", border: "1px dashed rgba(245,158,11,0.5)" }}>
+        <div>
+          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">Customer will see</div>
+          <div className="text-[11px] text-gray-400">Cost + Profit = Total Sell Price</div>
+        </div>
+        <div className="text-2xl font-black" style={{ color: "#f59e0b" }}>${sell.toFixed(2)}</div>
+      </div>
+      <button onClick={save} className="w-full h-12 rounded-xl text-sm font-black tracking-tight" style={goldBtn}>
+        Save Changes
+      </button>
+      <button onClick={onCancel} className="w-full h-12 rounded-xl text-sm font-semibold text-gray-300" style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.15)" }}>
+        Cancel
+      </button>
     </div>
   );
 }
