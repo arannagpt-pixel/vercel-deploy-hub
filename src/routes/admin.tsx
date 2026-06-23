@@ -382,19 +382,20 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
                   <Clock className="w-4 h-4" style={{ color: "#f59e0b" }} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-bold text-white">{p.label || `${p.durationDays} day`}</div>
-                  <div className="text-[11px] text-gray-500">{p.keys.length} keys available</div>
+                  <div className="text-sm font-bold text-white">{p.durationDays === 1 ? "1 " + t("days") : `${p.durationDays} ` + t("days")}</div>
+                  <div className="text-[11px] text-gray-500">{t("a_keysAvailable", { n: p.keys.length })}</div>
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2 mt-3">
-                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.3)" }}>Cost ${p.costPrice.toFixed(2)}</div>
-                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(34,197,94,0.08)", color: "#4ade80", border: "1px solid rgba(34,197,94,0.3)" }}>Profit ${profit.toFixed(2)}</div>
-                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(245,158,11,0.08)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.35)" }}>Sell ${sell.toFixed(2)}</div>
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.3)" }}>{t("a_costPrice", { v: p.costPrice.toFixed(2) })}</div>
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(34,197,94,0.08)", color: "#4ade80", border: "1px solid rgba(34,197,94,0.3)" }}>{t("a_profitPrice", { v: profit.toFixed(2) })}</div>
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(245,158,11,0.08)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.35)" }}>{t("a_sellPrice", { v: sell.toFixed(2) })}</div>
               </div>
               <div className="flex items-center gap-2 mt-3">
-                <button type="button" onClick={() => setKeysFor({ plan: p, title: `Keys — ${p.label}` })} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(74,222,128,0.08)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>
-                  <Key className="w-3.5 h-3.5" /> Keys
+                <button type="button" onClick={() => setKeysFor({ plan: p, title: t("a_keysTitle", { label: p.label }) })} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(74,222,128,0.08)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>
+                  <Key className="w-3.5 h-3.5" /> {t("a_keysBtn")}
                 </button>
+
                 <button type="button" onClick={() => setEditPlan(p)} className="h-9 w-9 rounded-md flex items-center justify-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
                   <Pencil className="w-4 h-4 text-gray-300" />
                 </button>
