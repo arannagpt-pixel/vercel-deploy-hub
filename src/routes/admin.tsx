@@ -26,7 +26,7 @@ function AdminDashboard() {
     if (!session || session.kind !== "admin") navigate({ to: "/admin-login" });
   }, [session, navigate]);
 
-  const [tab, setTab] = useState<"overview" | "orders" | "products" | "resellers" | "announcements">("overview");
+  const [tab, setTab] = useState<"overview" | "orders" | "products" | "resellers" | "announcements" | "settings">("overview");
   const [orderSearch, setOrderSearch] = useState("");
 
   const totals = useMemo(() => {
