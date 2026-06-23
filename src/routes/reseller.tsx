@@ -391,7 +391,7 @@ function ResellerDashboard() {
                   <div className="flex items-center gap-2 mb-0.5">
                     <span className="text-[10px] font-mono-num text-zinc-500">#{o.id}</span>
                     <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-1.5 py-px rounded" style={{ background: "rgba(0,212,170,0.10)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}>
-                      <span className="w-1 h-1 rounded-full" style={{ background: "#00d4aa" }} /> Completed
+                      <span className="w-1 h-1 rounded-full" style={{ background: "#00d4aa" }} /> {t("completed")}
                     </span>
                   </div>
                   <div className="text-sm font-bold text-white truncate">{o.productName}</div>
