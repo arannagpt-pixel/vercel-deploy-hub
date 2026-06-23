@@ -57,9 +57,10 @@ export type DemoState = {
   txns: { id: number; resellerId: number; type: "credit" | "debit"; amount: number; note: string; createdAt: string }[];
   announcements: Announcement[];
   session: { kind: "admin" | "reseller"; id: number } | null;
+  adminCreds: { email: string; password: string };
 };
 
-const KEY = "demo_panel_state_v3";
+const KEY = "demo_panel_state_v4";
 
 function demoKeys(prefix: string, n: number): string[] {
   return Array.from({ length: n }, (_, i) => `${prefix}-${String(i + 1).padStart(4, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`);
@@ -101,6 +102,7 @@ function seed(): DemoState {
       { id: 1, title: "Welcome to DEMO PANEL", body: "This is a UI demo — all data resets if you clear browser storage.", createdAt: new Date().toISOString(), active: true },
     ],
     session: null,
+    adminCreds: { email: "admin@nm.com", password: "admin" },
   };
 }
 
@@ -108,7 +110,11 @@ let state: DemoState = (() => {
   if (typeof window === "undefined") return seed();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as DemoState;
+    if (raw) {
+      const parsed = JSON.parse(raw) as DemoState;
+      if (!parsed.adminCreds) parsed.adminCreds = { email: "admin@nm.com", password: "admin" };
+      return parsed;
+    }
   } catch { /* ignore */ }
   const s = seed();
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ }
@@ -135,9 +141,7 @@ export function useDemo<T>(selector: (s: DemoState) => T): T {
   );
 }
 
-// Admin creds (demo)
-export const ADMIN_EMAIL = "admin@nm.com";
-export const ADMIN_PASSWORD = "admin";
+// Admin creds live in state (state.adminCreds) so they can be updated from the admin panel.
 
 export function resetDemo() {
   state = seed();
