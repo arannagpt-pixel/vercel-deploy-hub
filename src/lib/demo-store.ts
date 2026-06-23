@@ -102,6 +102,7 @@ function seed(): DemoState {
       { id: 1, title: "Welcome to DEMO PANEL", body: "This is a UI demo — all data resets if you clear browser storage.", createdAt: new Date().toISOString(), active: true },
     ],
     session: null,
+    adminCreds: { email: "admin@nm.com", password: "admin" },
   };
 }
 
