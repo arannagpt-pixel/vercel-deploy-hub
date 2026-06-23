@@ -274,7 +274,7 @@ function ResellerDashboard() {
           <div className="relative mb-4">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input
-              placeholder="Search products..."
+              placeholder={t("searchProducts")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full h-11 pl-10 pr-4 rounded-xl text-sm outline-none"
