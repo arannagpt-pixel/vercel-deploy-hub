@@ -511,11 +511,12 @@ function ResellerDashboard() {
           const unit = priceFor(confirm.plan);
           const total = +(unit * safeQty).toFixed(2);
           return (
-            <Modal onClose={() => { setConfirm(null); setQty(1); }} title="Confirm Order">
+            <Modal onClose={() => { setConfirm(null); setQty(1); }} title={t("confirmOrder")}>
               <p className="text-xs text-gray-400 -mt-2 mb-4">{confirm.product.name} · {confirm.plan.label}</p>
               <div className="rounded-2xl p-4 mb-4" style={{ background: "rgba(15,23,42,0.6)", border: "1px solid #1e293b" }}>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Quantity</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{t("quantity")}</span>
+
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
