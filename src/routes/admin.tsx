@@ -5,6 +5,8 @@ import {
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtDate, nextId, type Product, type Plan, type Reseller } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
+import { useT, useTData } from "@/lib/i18n";
+
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
