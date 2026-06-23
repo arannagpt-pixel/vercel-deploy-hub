@@ -420,7 +420,7 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
 function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Plan) => void; onCancel: () => void }) {
   const [days, setDays] = useState(String(value.durationDays || 1));
   const [cost, setCost] = useState(String(value.costPrice));
-  const [profit, setProfit] = useState(String(value.resellerPrice));
+  const [profit, setProfit] = useState(String(+(value.resellerPrice - value.costPrice).toFixed(2)));
   const dN = parseInt(days) || 1;
   const cN = parseFloat(cost) || 0;
   const pN = parseFloat(profit) || 0;
@@ -431,7 +431,7 @@ function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Pla
       durationDays: dN,
       label: `${dN} ${dN === 1 ? "Day" : "Days"}`,
       costPrice: cN,
-      resellerPrice: pN,
+      resellerPrice: sell,
     });
   };
   return (
