@@ -19,8 +19,8 @@ export const Route = createFileRoute("/")({
 
 function ResellerLogin() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("demo@nm.com");
-  const [password, setPassword] = useState("demo");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,7 +31,7 @@ function ResellerLogin() {
     setTimeout(() => {
       const r = getState().resellers.find((x) => x.email === email && x.password === password);
       if (!r) {
-        setError("Invalid credentials. Try demo@nm.com / demo");
+        setError("Invalid email or password.");
         setPending(false);
         return;
       }
