@@ -1,0 +1,723 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import {
+  DollarSign, ShoppingBag, Package, Users, Plus, Trash2, Pencil, Bell, X, Key,
+} from "lucide-react";
+import { useDemo, setState, fmt, fmtDate, nextId, type Product, type Plan, type Reseller } from "@/lib/demo-store";
+import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
+
+export const Route = createFileRoute("/admin")({
+  ssr: false,
+  head: () => ({ meta: [{ title: "Admin Dashboard — @NMVIPSTORE" }] }),
+  component: AdminDashboard,
+});
+
+const STATUSES = ["safe", "on_process", "maintenance", "unsafe"] as const;
+
+function AdminDashboard() {
+  const navigate = useNavigate();
+  const session = useDemo((s) => s.session);
+  const resellers = useDemo((s) => s.resellers);
+  const products = useDemo((s) => s.products);
+  const orders = useDemo((s) => s.orders);
+  const anns = useDemo((s) => s.announcements);
+
+  useEffect(() => {
+    if (!session || session.kind !== "admin") navigate({ to: "/admin-login" });
+  }, [session, navigate]);
+
+  const [tab, setTab] = useState<"overview" | "orders" | "products" | "resellers" | "announcements">("overview");
+  const [orderSearch, setOrderSearch] = useState("");
+
+  const totals = useMemo(() => {
+    const revenue = orders.reduce((s, o) => s + o.price, 0);
+    const cost = orders.reduce((s, o) => s + o.costPrice, 0);
+    return { revenue, cost, profit: +(revenue - cost).toFixed(2), orderCount: orders.length };
+  }, [orders]);
+
+  if (!session || session.kind !== "admin") return null;
+
+  return (
+    <PanelShell title="" subtitle="" loginRedirect="/admin-login" brandLabel="@NMVIPSTORE" badgeLabel={null} brandClickable={false}>
+      {/* Tabs */}
+      <div className="flex gap-1 mb-5 p-1 rounded-xl overflow-x-auto" style={{ background: "#18181b", border: "1px solid #27272a" }}>
+        {[
+          { k: "overview", label: "Overview", icon: DollarSign },
+          { k: "orders", label: "Orders", icon: ShoppingBag },
+          { k: "products", label: "Products", icon: Package },
+          { k: "resellers", label: "Resellers", icon: Users },
+          { k: "announcements", label: "Updates", icon: Bell },
+        ].map(({ k, label, icon: Icon }) => (
+          <button
+            key={k}
+            onClick={() => setTab(k as typeof tab)}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 h-8 rounded-lg text-[11px] font-semibold tracking-tight whitespace-nowrap transition-colors"
+            style={tab === k ? { background: "#27272a", color: "#fafafa", border: "1px solid #3f3f46" } : { background: "transparent", color: "#71717a" }}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "overview" && (
+        <>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+            <Stat label="Total Profit" value={fmt(totals.profit)} color="#4ade80" hero />
+            <Stat label="Revenue" value={fmt(totals.revenue)} color="#00d4aa" />
+            <Stat label="Cost" value={fmt(totals.cost)} color="#fca5a5" />
+            <Stat label="Orders" value={String(totals.orderCount)} color="#60a5fa" />
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Section title="Recent Orders">
+              {orders.slice(0, 5).map((o) => (
+                <div key={o.id} className="flex items-center justify-between py-2 border-t first:border-t-0" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
+                  <div className="min-w-0">
+                    <div className="text-sm text-white truncate">{o.productName}</div>
+                    <div className="text-xs text-gray-500">{o.resellerName} · {fmtDate(o.createdAt)}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
+                    <div className="text-[10px] text-green-400">+{fmt(+(o.price - o.costPrice).toFixed(2))}</div>
+                  </div>
+                </div>
+              ))}
+              {orders.length === 0 && <div className="text-sm text-gray-500 text-center py-6">No orders.</div>}
+            </Section>
+
+            <Section title="Top Resellers (by balance)">
+              {[...resellers].sort((a, b) => b.balance - a.balance).slice(0, 5).map((r) => (
+                <div key={r.id} className="flex items-center justify-between py-2 border-t first:border-t-0" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
+                  <div>
+                    <div className="text-sm text-white">{r.username}</div>
+                    <div className="text-xs text-gray-500">{r.email}</div>
+                  </div>
+                  <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(r.balance)}</div>
+                </div>
+              ))}
+            </Section>
+          </div>
+        </>
+      )}
+
+      {tab === "orders" && (
+        <div className="space-y-2">
+          <input
+            value={orderSearch}
+            onChange={(e) => setOrderSearch(e.target.value)}
+            placeholder="Search by product name, key, or reseller..."
+            className="w-full rounded-xl px-3 py-2 text-sm text-white outline-none mb-2"
+            style={surface as React.CSSProperties}
+          />
+          {orders.filter((o) => {
+            const q = orderSearch.trim().toLowerCase();
+            if (!q) return true;
+            const name = String(o.productName ?? "").toLowerCase();
+            const key = String(o.key ?? "").toLowerCase();
+            const seller = String(o.resellerName ?? "").toLowerCase();
+            const id = String(o.id ?? "");
+            // If query looks like a key (has a dash), match keys exactly/by prefix only
+            if (q.includes("-")) return key === q || key.startsWith(q);
+            return name.includes(q) || key.includes(q) || seller.includes(q) || id.includes(q);
+          }).map((o, idx) => (
+            <div key={`${o.id}-${o.createdAt}-${o.key}-${idx}`} className="rounded-xl p-3 grid grid-cols-[1fr_auto] gap-2 items-center" style={surface as React.CSSProperties}>
+              <div className="min-w-0">
+                <div className="text-xs text-gray-500">#{o.id} · {fmtDate(o.createdAt)} · {o.resellerName}</div>
+                <div className="text-sm font-bold text-white truncate">{o.productName} · {o.durationDays}d</div>
+                <code className="text-[11px] text-gray-400">{o.key}</code>
+              </div>
+              <div className="text-right">
+                <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
+                <div className="text-[10px] text-gray-500">cost {fmt(o.costPrice)}</div>
+                <div className="text-[10px] text-green-400 font-bold">profit +{fmt(+(o.price - o.costPrice).toFixed(2))}</div>
+              </div>
+            </div>
+          ))}
+          {orders.length === 0 && <div className="text-center py-12 text-sm text-gray-500">No orders.</div>}
+        </div>
+      )}
+
+      {tab === "products" && <ProductsTab />}
+      {tab === "resellers" && <ResellersTab />}
+      {tab === "announcements" && <AnnouncementsTab />}
+    </PanelShell>
+  );
+}
+
+function Stat({ label, value, color, hero }: { label: string; value: string; color: string; hero?: boolean }) {
+  return (
+    <div
+      className="rounded-2xl p-4"
+      style={
+        hero
+          ? { background: "linear-gradient(135deg, rgba(0,212,170,0.12), rgba(0,212,170,0.02))", border: `1px solid ${color}30` }
+          : (surface as React.CSSProperties)
+      }
+    >
+      <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{label}</div>
+      <div className="text-3xl font-bold mt-1 font-mono-num tracking-tight" style={{ color }}>{value}</div>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl p-4" style={surface as React.CSSProperties}>
+      <h2 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-3">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+function ProductsTab() {
+  const products = useDemo((s) => s.products);
+  const [edit, setEdit] = useState<Product | null>(null);
+  const blank = (): Product => ({ id: 0, name: "", game: "", imageUrl: "", downloadUrl: "", status: "safe", plans: [] });
+
+  return (
+    <>
+      <div className="flex justify-between items-center mb-4">
+        <div className="text-sm text-gray-400">{products.length} products</div>
+        <button onClick={() => setEdit(blank())} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+          <Plus className="w-3.5 h-3.5" /> Add Product
+        </button>
+      </div>
+
+      <div className="space-y-2">
+        {products.map((p) => (
+          <div key={p.id} className="rounded-xl p-3 flex items-center justify-between gap-3" style={surface as React.CSSProperties}>
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                className="h-12 w-12 rounded-lg flex items-center justify-center overflow-hidden shrink-0"
+                style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}
+              >
+                {p.imageUrl ? (
+                  <img src={p.imageUrl} alt={p.name} className="h-full w-full object-cover" />
+                ) : (
+                  <Package className="w-5 h-5 text-gray-600" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#00d4aa" }}>{p.game}</div>
+                <div className="text-sm font-bold text-white truncate">{p.name}</div>
+                <div className="text-xs text-gray-500">{p.plans.length} plan{p.plans.length === 1 ? "" : "s"}</div>
+                <select
+                  value={p.status}
+                  onChange={(e) => {
+                    const status = e.target.value as Product["status"];
+                    setState((s) => ({ ...s, products: s.products.map((x) => x.id === p.id ? { ...x, status } : x) }));
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-1 h-7 px-2 rounded-md text-[11px] outline-none font-bold uppercase tracking-wider"
+                  style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+                >
+                  {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <button onClick={() => setEdit(p)} className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <Pencil className="w-4 h-4 text-gray-300" />
+              </button>
+              <button
+                onClick={() => { if (confirm(`Delete ${p.name}?`)) setState((s) => ({ ...s, products: s.products.filter((x) => x.id !== p.id) })); }}
+                className="h-9 w-9 rounded-lg flex items-center justify-center"
+                style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}
+              >
+                <Trash2 className="w-4 h-4 text-red-400" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {edit && (
+        <Modal onClose={() => setEdit(null)} title={edit.id ? "Edit Product" : "Add Product"}>
+          <ProductForm
+            value={edit}
+            onSave={(v) => {
+              setState((s) =>
+                v.id
+                  ? { ...s, products: s.products.map((x) => (x.id === v.id ? v : x)) }
+                  : { ...s, products: [...s.products, { ...v, id: nextId() }] },
+              );
+              setEdit(null);
+            }}
+          />
+        </Modal>
+      )}
+    </>
+  );
+}
+
+function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) => void }) {
+  const [v, setV] = useState(value);
+  const upd = <K extends keyof Product>(k: K, val: Product[K]) => setV((x) => ({ ...x, [k]: val }));
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-3">
+        <div
+          className="h-16 w-16 rounded-xl flex items-center justify-center overflow-hidden shrink-0"
+          style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)" }}
+        >
+          {v.imageUrl ? (
+            <img src={v.imageUrl} alt="logo" className="h-full w-full object-cover" />
+          ) : (
+            <Package className="w-6 h-6 text-gray-600" />
+          )}
+        </div>
+        <div className="flex-1 space-y-2">
+          <label
+            className="inline-flex items-center justify-center w-full h-9 px-3 rounded-lg text-[11px] font-bold uppercase tracking-widest cursor-pointer"
+            style={{ background: "rgba(0,212,170,0.1)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}
+          >
+            Upload logo
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                const r = new FileReader();
+                r.onload = () => upd("imageUrl", String(r.result));
+                r.readAsDataURL(f);
+              }}
+            />
+          </label>
+          {v.imageUrl && (
+            <button
+              type="button"
+              onClick={() => upd("imageUrl", "")}
+              className="text-[10px] text-red-400 uppercase tracking-widest font-bold"
+            >
+              Remove
+            </button>
+          )}
+        </div>
+      </div>
+      <Input label="Logo URL (or upload above)" value={v.imageUrl} onChange={(x) => upd("imageUrl", x)} />
+      <Input label="Name" value={v.name} onChange={(x) => upd("name", x)} />
+      <Input label="Support Device" value={v.game} onChange={(x) => upd("game", x)} />
+      <Input label="Download URL" value={v.downloadUrl} onChange={(x) => upd("downloadUrl", x)} />
+      <div>
+        <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>Status</label>
+        <select
+          value={v.status}
+          onChange={(e) => upd("status", e.target.value as Product["status"])}
+          className="w-full h-11 px-4 rounded-xl text-sm outline-none"
+          style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+        >
+          {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+        </select>
+      </div>
+      <PlansEditor
+        plans={v.plans}
+        onChange={(plans) => upd("plans", plans)}
+      />
+      <button onClick={() => onSave(v)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+        Save
+      </button>
+    </div>
+  );
+}
+
+function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[]) => void }) {
+  const update = (id: number, patch: Partial<Plan>) =>
+    onChange(plans.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+  const remove = (id: number) => onChange(plans.filter((p) => p.id !== id));
+  const add = () => {
+    const days = 1;
+    onChange([
+      ...plans,
+      { id: nextId(), durationDays: days, label: `${days} Day`, costPrice: 0, resellerPrice: 0, stock: 0, keys: [] },
+    ]);
+  };
+  const [keysFor, setKeysFor] = useState<Plan | null>(null);
+  return (
+    <div className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}>
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-xs font-black uppercase tracking-widest text-gray-400">Plans</span>
+        <button type="button" onClick={add} className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 h-7 rounded-md" style={{ background: "rgba(0,212,170,0.12)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.3)" }}>
+          <Plus className="w-3 h-3" /> Add plan
+        </button>
+      </div>
+      <div className="space-y-2">
+        {plans.map((p) => (
+          <div key={p.id} className="rounded-lg p-2" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.05)" }}>
+            <div className="grid grid-cols-2 gap-2">
+              <MiniInput label="Label" value={p.label} onChange={(x) => update(p.id, { label: x })} />
+              <MiniInput label="Days" type="number" value={String(p.durationDays)} onChange={(x) => update(p.id, { durationDays: parseInt(x) || 1 })} />
+              <MiniInput label="Cost" type="number" value={String(p.costPrice)} onChange={(x) => update(p.id, { costPrice: parseFloat(x) || 0 })} />
+              <MiniInput label="Sell" type="number" value={String(p.resellerPrice)} onChange={(x) => update(p.id, { resellerPrice: parseFloat(x) || 0 })} />
+              <div className="col-span-2 flex items-center gap-2 pt-1">
+                <button type="button" onClick={() => setKeysFor(p)} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(74,222,128,0.08)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>
+                  <Key className="w-3.5 h-3.5" /> Keys ({p.keys.length})
+                </button>
+                <button type="button" onClick={() => remove(p.id)} className="h-9 px-3 rounded-md text-[10px] font-bold uppercase tracking-widest" style={{ background: "rgba(239,68,68,0.1)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.25)" }}>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+        {plans.length === 0 && <div className="text-center py-3 text-[11px] text-gray-500">No plans. Add one.</div>}
+      </div>
+      {keysFor && (
+        <Modal onClose={() => setKeysFor(null)} title={`Keys — ${keysFor.label}`}>
+          <KeysEditor
+            keys={keysFor.keys}
+            onSave={(newKeys) => {
+              update(keysFor.id, { keys: newKeys, stock: newKeys.length });
+              setKeysFor(null);
+            }}
+          />
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function KeysEditor({ keys, onSave }: { keys: string[]; onSave: (k: string[]) => void }) {
+  const [text, setText] = useState(keys.join("\n"));
+  const parsed = text.split("\n").map((s) => s.trim()).filter(Boolean);
+  return (
+    <div className="space-y-3">
+      <div className="text-[11px] text-gray-400">Paste keys, one per line. Each key is sold once and removed from the pool after purchase.</div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={12}
+        placeholder={"KEY-AAAA-BBBB-CCCC\nKEY-DDDD-EEEE-FFFF"}
+        className="w-full px-3 py-2 rounded-xl text-xs font-mono outline-none resize-y"
+        style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+      />
+      <div className="flex items-center justify-between text-[11px] text-gray-500">
+        <span>{parsed.length} key{parsed.length === 1 ? "" : "s"}</span>
+        <button type="button" onClick={() => setText("")} className="text-red-400 font-bold uppercase tracking-widest">Clear</button>
+      </div>
+      <button onClick={() => onSave(parsed)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+        Save Keys
+      </button>
+    </div>
+  );
+}
+
+function MiniInput({ label, type = "text", value, onChange }: { label: string; type?: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <div>
+      <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1">{label}</label>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full h-9 px-2 rounded-md text-xs outline-none"
+        style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+      />
+    </div>
+  );
+}
+
+function ResellersTab() {
+  const resellers = useDemo((s) => s.resellers);
+  const [edit, setEdit] = useState<Reseller | null>(null);
+  const [view, setView] = useState<Reseller | null>(null);
+  const blank = (): Reseller => ({ id: 0, username: "", email: "", password: "1234", balance: 0, parentId: null, canCreateSubseller: false, hiddenProductIds: [], hidePrices: false, priceOverrides: {} });
+
+  return (
+    <>
+      <div className="flex justify-between items-center mb-4">
+        <div className="text-sm text-gray-400">{resellers.length} resellers</div>
+        <button onClick={() => setEdit(blank())} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+          <Plus className="w-3.5 h-3.5" /> Add Reseller
+        </button>
+      </div>
+
+      <div className="space-y-2">
+        {resellers.map((r) => (
+          <div key={r.id} className="rounded-xl p-3 flex items-center justify-between gap-3" style={surface as React.CSSProperties}>
+            <button type="button" onClick={() => setView(r)} className="min-w-0 text-left flex-1">
+              <div className="text-sm font-bold text-white truncate">{r.username} {r.parentId && <span className="text-[10px] text-gray-500 ml-1">(sub of #{r.parentId})</span>}</div>
+              <div className="text-xs text-gray-500">{r.email} · {r.canCreateSubseller ? "Can create subs" : "Single"}</div>
+              <div className="text-[10px] text-[#00d4aa] uppercase tracking-widest mt-0.5">View activity →</div>
+            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  const amt = parseFloat(prompt(`Top-up amount for ${r.username}?`) ?? "0");
+                  if (!amt) return;
+                  setState((s) => ({
+                    ...s,
+                    resellers: s.resellers.map((x) => x.id === r.id ? { ...x, balance: +(x.balance + amt).toFixed(2) } : x),
+                    txns: [{ id: nextId(), resellerId: r.id, type: "credit" as const, amount: amt, note: "Top-up by admin", createdAt: new Date().toISOString() }, ...s.txns],
+                  }));
+                }}
+                className="text-xs font-bold px-3 h-9 rounded-lg" style={{ background: "rgba(96,165,250,0.1)", color: "#60a5fa", border: "1px solid rgba(96,165,250,0.25)" }}
+              >
+                {fmt(r.balance)} · Top up
+              </button>
+              <button onClick={() => setEdit(r)} className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <Pencil className="w-4 h-4 text-gray-300" />
+              </button>
+              <button
+                onClick={() => { if (confirm(`Delete ${r.username}?`)) setState((s) => ({ ...s, resellers: s.resellers.filter((x) => x.id !== r.id) })); }}
+                className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}
+              >
+                <Trash2 className="w-4 h-4 text-red-400" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {edit && (
+        <Modal onClose={() => setEdit(null)} title={edit.id ? "Edit Reseller" : "Add Reseller"}>
+          <ResellerForm
+            value={edit}
+            onSave={(v) => {
+              setState((s) => v.id
+                ? { ...s, resellers: s.resellers.map((x) => x.id === v.id ? v : x) }
+                : { ...s, resellers: [...s.resellers, { ...v, id: nextId() }] });
+              setEdit(null);
+            }}
+          />
+        </Modal>
+      )}
+      {view && (
+        <Modal onClose={() => setView(null)} title={`${view.username} — Activity`}>
+          <ResellerActivity reseller={view} />
+        </Modal>
+      )}
+    </>
+  );
+}
+
+function ResellerActivity({ reseller }: { reseller: Reseller }) {
+  const orders = useDemo((s) => s.orders);
+  const txns = useDemo((s) => s.txns);
+  const [q, setQ] = useState("");
+  const myOrders = orders
+    .filter((o) => o.resellerId === reseller.id)
+    .filter((o) => {
+      const s = q.trim().toLowerCase();
+      if (!s) return true;
+      return o.productName.toLowerCase().includes(s) || o.key.toLowerCase().includes(s);
+    })
+    .sort((a, b) => b.id - a.id);
+  const balanceTxns = txns
+    .filter((t) => t.resellerId === reseller.id && t.type === "credit" && t.note.toLowerCase().includes("top-up"))
+    .sort((a, b) => b.id - a.id);
+  return (
+    <div className="space-y-4">
+      <div>
+        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">Balance Top-ups</div>
+        <div className="space-y-1.5 max-h-40 overflow-y-auto">
+          {balanceTxns.map((t) => (
+            <div key={t.id} className="flex items-center justify-between rounded-lg p-2" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
+              <div className="text-[11px] text-gray-400">{fmtDate(t.createdAt)}</div>
+              <div className="text-xs font-bold" style={{ color: "#00d4aa" }}>+{fmt(t.amount)}</div>
+            </div>
+          ))}
+          {balanceTxns.length === 0 && <div className="text-center py-2 text-[11px] text-gray-500">No top-ups yet.</div>}
+        </div>
+      </div>
+      <div>
+        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">Orders</div>
+        <input
+          placeholder="Search by product name or key..."
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          className="w-full h-9 px-3 rounded-lg text-xs outline-none mb-2"
+          style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+        />
+        <div className="space-y-1.5 max-h-72 overflow-y-auto">
+          {myOrders.map((o) => (
+            <div key={o.id} className="rounded-lg p-2" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-bold text-white truncate">{o.productName} · {o.durationDays}d</div>
+                <div className="text-xs font-bold" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
+              </div>
+              <div className="text-[10px] text-gray-500 mt-0.5">{fmtDate(o.createdAt)}</div>
+              <code className="text-[10px] text-gray-400">{o.key}</code>
+            </div>
+          ))}
+          {myOrders.length === 0 && <div className="text-center py-2 text-[11px] text-gray-500">No orders.</div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ResellerForm({ value, onSave }: { value: Reseller; onSave: (r: Reseller) => void }) {
+  const [v, setV] = useState(value);
+  const products = useDemo((s) => s.products);
+  const upd = <K extends keyof Reseller>(k: K, val: Reseller[K]) => setV((x) => ({ ...x, [k]: val }));
+  const hidden = new Set(v.hiddenProductIds ?? []);
+  const overrides = v.priceOverrides ?? {};
+  const toggleHide = (pid: number) => {
+    const next = new Set(hidden);
+    if (next.has(pid)) next.delete(pid); else next.add(pid);
+    upd("hiddenProductIds", Array.from(next));
+  };
+  const setOverride = (planId: number, raw: string) => {
+    const next = { ...overrides };
+    const num = parseFloat(raw);
+    if (!raw || isNaN(num)) delete next[String(planId)];
+    else next[String(planId)] = num;
+    upd("priceOverrides", next);
+  };
+  return (
+    <div className="space-y-3">
+      <Input label="Username" value={v.username} onChange={(x) => upd("username", x)} />
+      <Input label="Email" type="email" value={v.email} onChange={(x) => upd("email", x)} />
+      <Input label="Password" value={v.password} onChange={(x) => upd("password", x)} />
+      <Input label="Balance" type="number" value={String(v.balance)} onChange={(x) => upd("balance", parseFloat(x) || 0)} />
+      <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-300">
+        <input type="checkbox" checked={v.canCreateSubseller} onChange={(e) => upd("canCreateSubseller", e.target.checked)} />
+        Allow creating sub-sellers
+      </label>
+      <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-300">
+        <input type="checkbox" checked={!!v.hidePrices} onChange={(e) => upd("hidePrices", e.target.checked)} />
+        Hide prices from this reseller
+      </label>
+
+      <div className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">Per-product Access & Pricing</div>
+        <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+          {products.map((p) => {
+            const isHidden = hidden.has(p.id);
+            return (
+              <div key={p.id} className="rounded-lg p-2" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.05)" }}>
+                <label className="flex items-center justify-between gap-2 cursor-pointer">
+                  <span className="text-xs font-bold text-white truncate">{p.name}</span>
+                  <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-gray-400">
+                    <input type="checkbox" checked={isHidden} onChange={() => toggleHide(p.id)} />
+                    Hide
+                  </span>
+                </label>
+                {!isHidden && p.plans.length > 0 && (
+                  <div className="mt-2 space-y-1.5">
+                    {p.plans.map((pl) => (
+                      <div key={pl.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-2">
+                        <span className="text-[11px] text-gray-400">{pl.label}</span>
+                        <span className="text-[10px] text-gray-500">default {fmt(pl.resellerPrice)}</span>
+                        <input
+                          type="number"
+                          step="0.01"
+                          placeholder="custom $"
+                          value={overrides[String(pl.id)] !== undefined ? String(overrides[String(pl.id)]) : ""}
+                          onChange={(e) => setOverride(pl.id, e.target.value)}
+                          className="w-24 h-8 px-2 rounded-md text-xs outline-none"
+                          style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {products.length === 0 && <div className="text-center py-3 text-[11px] text-gray-500">No products yet.</div>}
+        </div>
+        <div className="text-[10px] text-gray-500 mt-2">Leave custom $ empty to use default price.</div>
+      </div>
+
+      <button onClick={() => onSave(v)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Save</button>
+    </div>
+  );
+}
+
+function AnnouncementsTab() {
+  const anns = useDemo((s) => s.announcements);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const add = () => {
+    if (!title.trim()) return;
+    setState((s) => ({
+      ...s,
+      announcements: [{ id: nextId(), title, body, createdAt: new Date().toISOString(), active: true }, ...s.announcements],
+    }));
+    setTitle("");
+    setBody("");
+  };
+  return (
+    <>
+      <div className="rounded-2xl p-4 mb-4" style={surface as React.CSSProperties}>
+        <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">New Announcement</h2>
+        <div className="space-y-3">
+          <Input label="Title" value={title} onChange={setTitle} />
+          <div>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>Body</label>
+            <textarea
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              rows={3}
+              className="w-full px-4 py-3 rounded-xl text-sm outline-none"
+              style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+            />
+          </div>
+          <button onClick={add} className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+            <Plus className="w-3.5 h-3.5" /> Publish
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        {anns.map((a) => (
+          <div key={a.id} className="rounded-xl p-3 flex items-start justify-between gap-3" style={surface as React.CSSProperties}>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-white">{a.title}</div>
+              <div className="text-xs text-gray-400 mt-1">{a.body}</div>
+              <div className="text-[10px] text-gray-500 mt-2">{fmtDate(a.createdAt)} · {a.active ? "ACTIVE" : "HIDDEN"}</div>
+            </div>
+            <div className="flex gap-1">
+              <button
+                onClick={() => setState((s) => ({ ...s, announcements: s.announcements.map((x) => x.id === a.id ? { ...x, active: !x.active } : x) }))}
+                className="text-[10px] font-bold px-2 h-7 rounded-lg uppercase tracking-widest"
+                style={{ background: "rgba(0,212,170,0.1)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}
+              >
+                {a.active ? "Hide" : "Show"}
+              </button>
+              <button
+                onClick={() => setState((s) => ({ ...s, announcements: s.announcements.filter((x) => x.id !== a.id) }))}
+                className="h-7 w-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}
+              >
+                <Trash2 className="w-3.5 h-3.5 text-red-400" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Input({ label, type = "text", value, onChange }: { label: string; type?: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <div>
+      <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>{label}</label>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full h-11 px-4 rounded-xl text-sm outline-none"
+        style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
+      />
+    </div>
+  );
+}
+
+function Modal({ children, onClose, title }: { children: React.ReactNode; onClose: () => void; title: string }) {
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
+      <div className="rounded-2xl w-full max-w-md p-5 max-h-[90vh] overflow-y-auto" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.08)" }} onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-sm font-black uppercase tracking-widest text-white">{title}</h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-white"><X className="w-4 h-4" /></button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
