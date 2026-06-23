@@ -350,7 +350,7 @@ function ResellerDashboard() {
                               className="font-bold text-xs px-5 py-2 rounded-lg transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
                               style={goldBtn}
                             >
-                              Buy Now
+                              {t("buyNow")}
                             </button>
                           </div>
                         </div>
