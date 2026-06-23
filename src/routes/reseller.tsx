@@ -567,7 +567,7 @@ function ResellerDashboard() {
       )}
 
       {lastKeys && lastKeys.length > 0 && (
-        <Modal onClose={() => setLastKeys(null)} title={`Order Complete${lastKeys.length > 1 ? ` (${lastKeys.length} keys)` : ""}`}>
+        <Modal onClose={() => setLastKeys(null)} title={lastKeys.length > 1 ? t("orderCompleteN", { n: lastKeys.length }) : t("orderComplete")}>
           <div className="space-y-2 mb-3 max-h-[50vh] overflow-y-auto">
             {lastKeys.map((k, i) => (
               <div key={i} className="rounded-xl p-3 flex items-center justify-between gap-2" style={{ background: "#0d1117", border: "1px solid rgba(0,212,170,0.3)" }}>
