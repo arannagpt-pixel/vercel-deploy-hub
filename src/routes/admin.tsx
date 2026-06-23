@@ -214,11 +214,12 @@ function ProductsTab() {
                 )}
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#00d4aa" }}>{p.game}</div>
-                <div className="text-sm font-bold text-white truncate">{p.name}</div>
+                <div className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#00d4aa" }}>{td(p.game)}</div>
+                <div className="text-sm font-bold text-white truncate">{td(p.name)}</div>
                 <div className="flex items-center gap-3 mt-0.5">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><Package className="w-3 h-3" /> {p.plans.length} variants</span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><Key className="w-3 h-3" /> {p.plans.reduce((a, x) => a + x.keys.length, 0)} keys</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><Package className="w-3 h-3" /> {t("a_variants", { n: p.plans.length })}</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><Key className="w-3 h-3" /> {t("a_keysN", { n: p.plans.reduce((a, x) => a + x.keys.length, 0) })}</span>
+
                 </div>
                 <select
                   value={p.status}
