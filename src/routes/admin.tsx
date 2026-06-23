@@ -457,7 +457,7 @@ function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Pla
       </div>
       <div className="rounded-xl p-3 flex items-center justify-between" style={{ background: "rgba(245,158,11,0.05)", border: "1px dashed rgba(245,158,11,0.5)" }}>
         <div>
-          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">Customer will see</div>
+          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">Reseller will see</div>
           <div className="text-[11px] text-gray-400">Cost + Profit = Total Sell Price</div>
         </div>
         <div className="text-2xl font-black" style={{ color: "#f59e0b" }}>${sell.toFixed(2)}</div>
