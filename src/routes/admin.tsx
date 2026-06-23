@@ -314,7 +314,7 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
               className="inline-flex items-center justify-center h-9 px-3 rounded-lg text-[11px] font-bold uppercase tracking-widest"
               style={{ background: "rgba(239,68,68,0.1)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.25)" }}
             >
-              Remove
+              {t("a_remove")}
             </button>
           )}
         </div>
