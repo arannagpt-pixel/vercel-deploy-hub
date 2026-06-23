@@ -361,7 +361,7 @@ function ResellerDashboard() {
                 </div>
               );
             })}
-            {filtered.length === 0 && <div className="text-center py-12 text-sm text-gray-500">No products found.</div>}
+            {filtered.length === 0 && <div className="text-center py-12 text-sm text-gray-500">{t("noProducts")}</div>}
           </div>
         </>
       )}
