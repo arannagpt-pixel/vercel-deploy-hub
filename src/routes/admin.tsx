@@ -568,7 +568,7 @@ function ResellersTab() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {
-                  const amt = parseFloat(prompt(`Top-up amount for ${r.username}?`) ?? "0");
+                  const amt = parseFloat(prompt(t("a_topUpAmount", { name: r.username })) ?? "0");
                   if (!amt) return;
                   setState((s) => ({
                     ...s,
