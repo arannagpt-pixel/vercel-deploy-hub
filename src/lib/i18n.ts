@@ -55,6 +55,9 @@ const en: Dict = {
   searchOrders: "Search by product name or key...",
   completed: "Completed",
   days: "days",
+  duration1Day: "1 Day",
+  durationDaysN: "{n} Days",
+
   noOrders: "No orders yet.",
   subSellerCount: "{n} sub-seller",
   subSellerCountPlural: "{n} sub-sellers",
@@ -113,6 +116,9 @@ const zh: Dict = {
   searchOrders: "按产品名或卡密搜索...",
   completed: "已完成",
   days: "天",
+  duration1Day: "1 天",
+  durationDaysN: "{n} 天",
+
   noOrders: "暂无订单。",
   subSellerCount: "{n} 个子分销商",
   subSellerCountPlural: "{n} 个子分销商",
