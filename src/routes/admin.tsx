@@ -133,17 +133,18 @@ function AdminDashboard() {
             <div key={`${o.id}-${o.createdAt}-${o.key}-${idx}`} className="rounded-xl p-3 grid grid-cols-[1fr_auto] gap-2 items-center" style={surface as React.CSSProperties}>
               <div className="min-w-0">
                 <div className="text-xs text-gray-500">#{o.id} · {fmtDate(o.createdAt)} · {o.resellerName}</div>
-                <div className="text-sm font-bold text-white truncate">{o.productName} · {o.durationDays}d</div>
+                <div className="text-sm font-bold text-white truncate">{td(o.productName)} · {o.durationDays}d</div>
                 <code className="text-[11px] text-gray-400">{o.key}</code>
               </div>
               <div className="text-right">
                 <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
-                <div className="text-[10px] text-gray-500">cost {fmt(o.costPrice)}</div>
-                <div className="text-[10px] text-green-400 font-bold">profit +{fmt(+(o.price - o.costPrice).toFixed(2))}</div>
+                <div className="text-[10px] text-gray-500">{t("a_costLabel", { v: fmt(o.costPrice) })}</div>
+                <div className="text-[10px] text-green-400 font-bold">{t("a_profitPlus", { v: fmt(+(o.price - o.costPrice).toFixed(2)) })}</div>
               </div>
             </div>
           ))}
-          {orders.length === 0 && <div className="text-center py-12 text-sm text-gray-500">No orders.</div>}
+          {orders.length === 0 && <div className="text-center py-12 text-sm text-gray-500">{t("a_noOrders")}</div>}
+
         </div>
       )}
 
