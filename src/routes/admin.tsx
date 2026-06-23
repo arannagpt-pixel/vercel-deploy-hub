@@ -560,9 +560,10 @@ function ResellersTab() {
         {resellers.map((r) => (
           <div key={r.id} className="rounded-xl p-3 flex items-center justify-between gap-3" style={surface as React.CSSProperties}>
             <button type="button" onClick={() => setView(r)} className="min-w-0 text-left flex-1">
-              <div className="text-sm font-bold text-white truncate">{r.username} {r.parentId && <span className="text-[10px] text-gray-500 ml-1">(sub of #{r.parentId})</span>}</div>
-              <div className="text-xs text-gray-500">{r.email} · {r.canCreateSubseller ? "Can create subs" : "Single"}</div>
-              <div className="text-[10px] text-[#00d4aa] uppercase tracking-widest mt-0.5">View activity →</div>
+              <div className="text-sm font-bold text-white truncate">{r.username} {r.parentId && <span className="text-[10px] text-gray-500 ml-1">{t("a_subOf", { n: r.parentId })}</span>}</div>
+              <div className="text-xs text-gray-500">{r.email} · {r.canCreateSubseller ? t("a_canCreateSubs") : t("a_single")}</div>
+              <div className="text-[10px] text-[#00d4aa] uppercase tracking-widest mt-0.5">{t("a_viewActivity")}</div>
+
             </button>
             <div className="flex items-center gap-2">
               <button
