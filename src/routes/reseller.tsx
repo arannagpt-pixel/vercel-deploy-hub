@@ -242,10 +242,11 @@ function ResellerDashboard() {
         style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", scrollbarWidth: "none" }}
       >
         {[
-          { k: "products", label: "Products", icon: Package },
-          { k: "orders", label: "Orders", icon: ShoppingBag },
-          { k: "txns", label: "Deposits", icon: ArrowDownCircle },
-          ...(me.canCreateSubseller ? [{ k: "subs", label: "Sub Sellers", icon: Users }] : []),
+          { k: "products", label: t("products"), icon: Package },
+          { k: "orders", label: t("orders"), icon: ShoppingBag },
+          { k: "txns", label: t("deposits"), icon: ArrowDownCircle },
+          ...(me.canCreateSubseller ? [{ k: "subs", label: t("subSellers"), icon: Users }] : []),
+
         ].map(({ k, label, icon: Icon }) => {
           const active = tab === k;
           return (
