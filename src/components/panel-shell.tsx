@@ -22,8 +22,11 @@ export function PanelShell({
   brandLabel?: string;
   badgeLabel?: string | null;
   brandClickable?: boolean;
+  showLanguageToggle?: boolean;
 }) {
   const navigate = useNavigate();
+  const lang = useLang();
+
   const brandInner = (
     <>
       <span
