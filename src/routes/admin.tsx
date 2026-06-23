@@ -365,10 +365,11 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
   return (
     <div className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}>
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-black uppercase tracking-widest text-gray-400">Duration Variants</span>
+        <span className="text-xs font-black uppercase tracking-widest text-gray-400">{t("a_durationVariants")}</span>
         <button type="button" onClick={add} className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-widest px-3 h-8 rounded-lg" style={goldBtn}>
-          <Plus className="w-3.5 h-3.5" /> Add Variant
+          <Plus className="w-3.5 h-3.5" /> {t("a_addVariant")}
         </button>
+
       </div>
       <div className="space-y-3">
         {plans.map((p) => {
