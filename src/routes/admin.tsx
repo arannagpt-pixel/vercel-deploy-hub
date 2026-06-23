@@ -375,9 +375,6 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
                 <button type="button" onClick={() => setKeysFor({ plan: p, title: `Keys — ${p.label}` })} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(74,222,128,0.08)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>
                   <Key className="w-3.5 h-3.5" /> Keys
                 </button>
-                <button type="button" onClick={() => setKeysFor({ plan: p, title: `Codes — ${p.label}` })} className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-md text-[11px] font-black uppercase tracking-widest" style={{ background: "rgba(168,85,247,0.08)", color: "#c084fc", border: "1px solid rgba(168,85,247,0.3)" }}>
-                  <Tag className="w-3.5 h-3.5" /> Codes
-                </button>
                 <button type="button" onClick={() => setEditPlan(p)} className="h-9 w-9 rounded-md flex items-center justify-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
                   <Pencil className="w-4 h-4 text-gray-300" />
                 </button>
@@ -460,7 +457,7 @@ function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Pla
       </div>
       <div className="rounded-xl p-3 flex items-center justify-between" style={{ background: "rgba(245,158,11,0.05)", border: "1px dashed rgba(245,158,11,0.5)" }}>
         <div>
-          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">Customer will see</div>
+          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">Reseller will see</div>
           <div className="text-[11px] text-gray-400">Cost + Profit = Total Sell Price</div>
         </div>
         <div className="text-2xl font-black" style={{ color: "#f59e0b" }}>${sell.toFixed(2)}</div>
