@@ -618,7 +618,7 @@ function ResellerDashboard() {
       )}
 
       {showAnn && (
-        <Modal onClose={() => setShowAnn(false)} title="Announcements">
+        <Modal onClose={() => setShowAnn(false)} title={t("announcements")}>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto">
             {anns.filter((a) => a.active).map((a) => (
               <div key={a.id} className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(0,212,170,0.2)" }}>
