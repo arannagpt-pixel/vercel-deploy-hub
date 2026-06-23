@@ -394,7 +394,7 @@ function ResellerDashboard() {
               <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg" style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.04)" }}>
                 <KeyRound className="w-3 h-3 shrink-0" style={{ color: "#00d4aa" }} />
                 <code className="text-[11px] text-zinc-300 truncate flex-1 font-mono-num">{o.key}</code>
-                <button onClick={() => navigator.clipboard.writeText(o.key)} className="text-zinc-500 hover:text-[#00d4aa] transition-colors shrink-0">
+                <button onClick={() => copyText(o.key)} className="text-zinc-500 hover:text-[#00d4aa] transition-colors shrink-0">
                   <Copy className="w-3 h-3" />
                 </button>
               </div>
@@ -560,14 +560,14 @@ function ResellerDashboard() {
             {lastKeys.map((k, i) => (
               <div key={i} className="rounded-xl p-3 flex items-center justify-between gap-2" style={{ background: "#0d1117", border: "1px solid rgba(0,212,170,0.3)" }}>
                 <code className="text-xs text-white truncate">{k}</code>
-                <button onClick={() => navigator.clipboard.writeText(k)} className="text-gray-400 hover:text-white">
+                <button onClick={() => copyText(k)} className="text-gray-400 hover:text-white">
                   <Copy className="w-4 h-4" />
                 </button>
               </div>
             ))}
           </div>
           {lastKeys.length > 1 && (
-            <button onClick={() => navigator.clipboard.writeText(lastKeys!.join("\n"))} className="w-full h-10 rounded-xl text-[11px] font-bold uppercase tracking-widest mb-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>Copy All</button>
+            <button onClick={() => copyText(lastKeys!.join("\n"), "All keys")} className="w-full h-10 rounded-xl text-[11px] font-bold uppercase tracking-widest mb-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>Copy All</button>
           )}
           <button onClick={() => setLastKeys(null)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Done</button>
         </Modal>
