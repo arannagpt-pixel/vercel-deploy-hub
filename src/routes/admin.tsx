@@ -260,7 +260,7 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
     <div className="space-y-3">
       <div className="flex items-center gap-3">
         <div
-          className="h-16 w-16 rounded-xl flex items-center justify-center overflow-hidden shrink-0"
+          className="h-16 w-16 rounded-full flex items-center justify-center overflow-hidden shrink-0"
           style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)" }}
         >
           {v.imageUrl ? (
