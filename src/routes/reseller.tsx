@@ -332,7 +332,7 @@ function ResellerDashboard() {
                           style={{ background: "rgba(0,0,0,0.4)", border: "1px solid #1e293b" }}
                         >
                           <div className="min-w-0">
-                            <p className="text-white font-bold text-base leading-tight">{pl.label}</p>
+                            <p className="text-white font-bold text-base leading-tight">{pl.durationDays === 1 ? t("duration1Day") : t("durationDaysN", { n: pl.durationDays })}</p>
                             {!me.hidePrices && (
                               <p className="font-bold font-mono-num text-lg leading-tight mt-1" style={{ color: "#00d4aa" }}>
                                 {fmtSuffix(priceFor(pl))}
