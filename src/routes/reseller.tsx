@@ -356,7 +356,7 @@ function ResellerDashboard() {
                         </div>
                       );
                     })}
-                    {p.plans.length === 0 && <div className="text-center py-4 text-xs text-slate-500">No plans yet.</div>}
+                    {p.plans.length === 0 && <div className="text-center py-4 text-xs text-slate-500">{t("noPlans")}</div>}
                   </div>
                 </div>
               );
