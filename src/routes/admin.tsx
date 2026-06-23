@@ -353,7 +353,8 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
       </div>
       <div className="space-y-3">
         {plans.map((p) => {
-          const sell = +(p.costPrice + p.resellerPrice).toFixed(2);
+          const sell = p.resellerPrice;
+          const profit = +(p.resellerPrice - p.costPrice).toFixed(2);
           return (
             <div key={p.id} className="rounded-xl p-3" style={{ background: "#11151c", border: "1px solid rgba(255,255,255,0.06)" }}>
               <div className="flex items-start gap-2">
