@@ -794,10 +794,10 @@ function Input({ label, type = "text", value, onChange }: { label: string; type?
 function Modal({ children, onClose, title }: { children: React.ReactNode; onClose: () => void; title: string }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
-      <div className="rounded-2xl w-full max-w-md p-5 max-h-[90vh] overflow-y-auto" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.08)" }} onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-4">
+      <div className="rounded-2xl w-full max-w-md p-5 max-h-[90vh] overflow-y-auto relative" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.08)" }} onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-4 sticky top-0 z-10 -mx-5 -mt-5 px-5 pt-5 pb-3" style={{ background: "#161a22", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
           <h2 className="text-sm font-black uppercase tracking-widest text-white">{title}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white"><X className="w-4 h-4" /></button>
+          <button onClick={onClose} aria-label="Close" className="h-9 w-9 rounded-lg flex items-center justify-center text-gray-300 hover:text-white" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}><X className="w-4 h-4" /></button>
         </div>
         {children}
       </div>
