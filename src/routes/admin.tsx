@@ -368,7 +368,7 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
               </div>
               <div className="grid grid-cols-3 gap-2 mt-3">
                 <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.3)" }}>Cost ${p.costPrice.toFixed(2)}</div>
-                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(34,197,94,0.08)", color: "#4ade80", border: "1px solid rgba(34,197,94,0.3)" }}>Profit ${p.resellerPrice.toFixed(2)}</div>
+                <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(34,197,94,0.08)", color: "#4ade80", border: "1px solid rgba(34,197,94,0.3)" }}>Profit ${profit.toFixed(2)}</div>
                 <div className="rounded-md px-2 py-1.5 text-center text-[11px] font-bold" style={{ background: "rgba(245,158,11,0.08)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.35)" }}>Sell ${sell.toFixed(2)}</div>
               </div>
               <div className="flex items-center gap-2 mt-3">
