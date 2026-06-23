@@ -307,7 +307,7 @@ function ResellerDashboard() {
                           <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{t(cfg.labelKey)}</span>
                         </div>
                       </div>
-                      <p className="text-slate-500 text-[11px] font-medium uppercase tracking-wider mt-0.5 truncate">{p.game}</p>
+                      <p className="text-slate-500 text-[11px] font-medium uppercase tracking-wider mt-0.5 truncate">{td(p.game)}</p>
                       {p.downloadUrl && (
                         <a
                           href={p.downloadUrl}
