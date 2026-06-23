@@ -695,6 +695,88 @@ function AnnouncementsTab() {
   );
 }
 
+function SettingsTab() {
+  const creds = useDemo((s) => s.adminCreds);
+  const [email, setEmail] = useState(creds.email);
+  const [currentPw, setCurrentPw] = useState("");
+  const [newPw, setNewPw] = useState("");
+  const [confirmPw, setConfirmPw] = useState("");
+  const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+
+  const saveEmail = () => {
+    const e = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) {
+      setMsg({ kind: "err", text: "Enter a valid email address." });
+      return;
+    }
+    setState((s) => ({ ...s, adminCreds: { ...s.adminCreds, email: e } }));
+    setMsg({ kind: "ok", text: "Admin email updated." });
+  };
+
+  const savePassword = () => {
+    if (currentPw !== creds.password) {
+      setMsg({ kind: "err", text: "Current password is incorrect." });
+      return;
+    }
+    if (newPw.length < 4) {
+      setMsg({ kind: "err", text: "New password must be at least 4 characters." });
+      return;
+    }
+    if (newPw !== confirmPw) {
+      setMsg({ kind: "err", text: "New password and confirmation do not match." });
+      return;
+    }
+    setState((s) => ({ ...s, adminCreds: { ...s.adminCreds, password: newPw } }));
+    setCurrentPw("");
+    setNewPw("");
+    setConfirmPw("");
+    setMsg({ kind: "ok", text: "Admin password updated." });
+  };
+
+  return (
+    <div className="space-y-4 max-w-xl">
+      <div className="rounded-2xl p-4" style={surface as React.CSSProperties}>
+        <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">Admin Email</h2>
+        <div className="space-y-3">
+          <Input label="Email" type="email" value={email} onChange={setEmail} />
+          <button onClick={saveEmail} className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+            <Check className="w-3.5 h-3.5" /> Update Email
+          </button>
+        </div>
+      </div>
+
+      <div className="rounded-2xl p-4" style={surface as React.CSSProperties}>
+        <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">Change Password</h2>
+        <div className="space-y-3">
+          <Input label="Current Password" type="password" value={currentPw} onChange={setCurrentPw} />
+          <Input label="New Password" type="password" value={newPw} onChange={setNewPw} />
+          <Input label="Confirm New Password" type="password" value={confirmPw} onChange={setConfirmPw} />
+          <button onClick={savePassword} className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
+            <Check className="w-3.5 h-3.5" /> Update Password
+          </button>
+        </div>
+      </div>
+
+      {msg && (
+        <div
+          className="text-xs font-semibold p-3 rounded-xl"
+          style={
+            msg.kind === "ok"
+              ? { background: "rgba(0,212,170,0.1)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }
+              : { background: "rgba(239,68,68,0.1)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.25)" }
+          }
+        >
+          {msg.text}
+        </div>
+      )}
+
+      <div className="text-[11px] text-gray-500">
+        Current admin email: <span className="text-gray-300 font-mono">{creds.email}</span>
+      </div>
+    </div>
+  );
+}
+
 function Input({ label, type = "text", value, onChange }: { label: string; type?: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
