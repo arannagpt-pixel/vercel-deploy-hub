@@ -14,6 +14,8 @@ export function PanelShell({
   brandLabel = "@NMVIPSTORE",
   badgeLabel = "@NMVIPSTORE",
   brandClickable = true,
+  showLanguageToggle = false,
+
 }: {
   title: string;
   subtitle?: string;
