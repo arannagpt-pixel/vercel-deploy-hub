@@ -587,15 +587,16 @@ function ResellerDashboard() {
       )}
 
       {showStatus && (
-        <Modal onClose={() => setShowStatus(false)} title="Live Status">
+        <Modal onClose={() => setShowStatus(false)} title={t("liveStatus")}>
           <div className="flex flex-wrap gap-1.5 mb-3">
             {Object.entries(STATUS_CFG).map(([k, c]) => (
               <span key={k} className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
                 style={{ background: c.bg, color: c.color, border: `1px solid ${c.border}` }}>
-                <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.color }} />{c.label}
+                <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.color }} />{t(c.labelKey)}
               </span>
             ))}
           </div>
+
           <div className="space-y-2 max-h-[60vh] overflow-y-auto">
             {getState().products.map((p) => {
               const cfg = STATUS_CFG[p.status];
