@@ -420,7 +420,7 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
         </Modal>
       )}
       {editPlan && (
-        <Modal onClose={() => setEditPlan(null)} title="Edit Variant">
+        <Modal onClose={() => setEditPlan(null)} title={t("a_editVariant")}>
           <VariantForm
             value={editPlan}
             onSave={(v) => {
