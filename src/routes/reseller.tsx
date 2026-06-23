@@ -218,7 +218,7 @@ function ResellerDashboard() {
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(0,212,170,0.10)" }}>
                 <Bell className="w-4 h-4" style={{ color: "#00d4aa" }} />
               </span>
-              <span className="text-[10px] font-semibold text-slate-300">Updates</span>
+              <span className="text-[10px] font-semibold text-slate-300">{t("updates")}</span>
               {anns.some((a) => a.active) && <span className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ background: "#fb923c", boxShadow: "0 0 6px rgba(251,146,60,0.6)" }} />}
             </button>
             <button
