@@ -415,10 +415,11 @@ function ResellerDashboard() {
       {tab === "subs" && me.canCreateSubseller && (
         <>
           <div className="flex justify-between items-center mb-4">
-            <div className="text-sm text-gray-400">{subSellers.length} sub-seller{subSellers.length === 1 ? "" : "s"}</div>
+            <div className="text-sm text-gray-400">{t(subSellers.length === 1 ? "subSellerCount" : "subSellerCountPlural", { n: subSellers.length })}</div>
             <button onClick={addSub} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
-              <Plus className="w-3.5 h-3.5" /> Add Sub-seller
+              <Plus className="w-3.5 h-3.5" /> {t("addSubSeller")}
             </button>
+
           </div>
           <div className="space-y-2 mb-6">
             {subSellers.map((s) => (
