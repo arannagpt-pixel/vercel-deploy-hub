@@ -33,7 +33,9 @@ const STATUS_CFG: Record<string, { labelKey: "st_safe" | "st_on_process" | "st_m
 
 
 function ResellerDashboard() {
+  const t = useT();
   const navigate = useNavigate();
+
   const session = useDemo((s) => s.session);
   const resellers = useDemo((s) => s.resellers);
   const products = useDemo((s) => s.products);
