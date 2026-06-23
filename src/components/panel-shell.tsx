@@ -38,7 +38,7 @@ export function PanelShell({
     </>
   );
   return (
-    <div className="min-h-screen relative overflow-hidden" style={{ background: "#050505", color: "#e2e8f0" }}>
+    <div className="min-h-screen relative" style={{ background: "#050505", color: "#e2e8f0" }}>
       {/* ambient glow orbs */}
       <div className="absolute pointer-events-none" style={{ inset: 0, overflow: "hidden" }}>
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#00d4aa]/10 rounded-full" style={{ filter: "blur(140px)" }} />
