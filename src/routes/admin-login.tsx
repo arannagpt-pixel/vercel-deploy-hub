@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ADMIN_EMAIL, ADMIN_PASSWORD, setState } from "@/lib/demo-store";
+import { getState, setState } from "@/lib/demo-store";
 import { Loader2 } from "lucide-react";
 import logoAsset from "@/assets/nmvip-logo.jpg";
 
@@ -11,8 +11,8 @@ export const Route = createFileRoute("/admin-login")({
 
 function AdminLogin() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState(ADMIN_EMAIL);
-  const [password, setPassword] = useState(ADMIN_PASSWORD);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,7 +21,8 @@ function AdminLogin() {
     setPending(true);
     setError(null);
     setTimeout(() => {
-      if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+      const creds = getState().adminCreds;
+      if (email !== creds.email || password !== creds.password) {
         setError("Invalid admin credentials.");
         setPending(false);
         return;
