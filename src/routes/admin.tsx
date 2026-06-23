@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  DollarSign, ShoppingBag, Package, Users, Plus, Trash2, Pencil, Bell, X, Key,
+  DollarSign, ShoppingBag, Package, Users, Plus, Trash2, Pencil, Bell, X, Key, Settings, Check,
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtDate, nextId, type Product, type Plan, type Reseller } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
