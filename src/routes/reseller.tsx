@@ -579,9 +579,10 @@ function ResellerDashboard() {
             ))}
           </div>
           {lastKeys.length > 1 && (
-            <button onClick={() => copyText(lastKeys!.join("\n"), "All keys")} className="w-full h-10 rounded-xl text-[11px] font-bold uppercase tracking-widest mb-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>Copy All</button>
+            <button onClick={() => copyText(lastKeys!.join("\n"), tr("allKeysCopied"))} className="w-full h-10 rounded-xl text-[11px] font-bold uppercase tracking-widest mb-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>{t("copyAll")}</button>
           )}
-          <button onClick={() => setLastKeys(null)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Done</button>
+          <button onClick={() => setLastKeys(null)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>{t("done")}</button>
+
         </Modal>
       )}
 
