@@ -180,7 +180,7 @@ function ResellerDashboard() {
 
           <div className="flex justify-between items-start mb-6 relative">
             <div>
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-widest mb-1">Available Balance</p>
+              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-widest mb-1">{t("availableBalance")}</p>
               {(() => {
                 const v = fmt(me.balance);
                 const [whole, dec] = v.split(".");
