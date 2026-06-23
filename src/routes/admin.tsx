@@ -676,8 +676,11 @@ function ResellerActivity({ reseller }: { reseller: Reseller }) {
 }
 
 function ResellerForm({ value, onSave }: { value: Reseller; onSave: (r: Reseller) => void }) {
+  const t = useT();
+  const td = useTData();
   const [v, setV] = useState(value);
   const products = useDemo((s) => s.products);
+
   const upd = <K extends keyof Reseller>(k: K, val: Reseller[K]) => setV((x) => ({ ...x, [k]: val }));
   const hidden = new Set(v.hiddenProductIds ?? []);
   const overrides = v.priceOverrides ?? {};
