@@ -147,7 +147,7 @@ function ResellerDashboard() {
   };
 
   return (
-    <PanelShell title="" subtitle="" loginRedirect="/" brandLabel="@NMVIPSTORE" badgeLabel={null}>
+    <PanelShell title="" subtitle="" loginRedirect="/" brandLabel="@NMVIPSTORE" badgeLabel={null} brandClickable={false}>
       {/* Wallet — Neo-Card Stack */}
       <div className="relative mb-8">
         {/* decorative background stack */}
