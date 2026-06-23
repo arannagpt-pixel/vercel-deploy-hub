@@ -595,7 +595,7 @@ function ResellersTab() {
       </div>
 
       {edit && (
-        <Modal onClose={() => setEdit(null)} title={edit.id ? "Edit Reseller" : "Add Reseller"}>
+        <Modal onClose={() => setEdit(null)} title={edit.id ? t("a_editReseller") : t("a_addReseller")}>
           <ResellerForm
             value={edit}
             onSave={(v) => {
