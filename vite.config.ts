@@ -8,10 +8,7 @@ export default defineConfig({
   plugins: [
     tsConfigPaths(),
     tailwindcss(),
-    tanstackStart({
-      target: "vercel",
-      server: { entry: "server" },
-    }),
+    tanstackStart({ server: { entry: "server" } }),
     react(),
   ],
 });
