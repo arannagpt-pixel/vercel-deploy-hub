@@ -110,7 +110,11 @@ let state: DemoState = (() => {
   if (typeof window === "undefined") return seed();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as DemoState;
+    if (raw) {
+      const parsed = JSON.parse(raw) as DemoState;
+      if (!parsed.adminCreds) parsed.adminCreds = { email: "admin@nm.com", password: "admin" };
+      return parsed;
+    }
   } catch { /* ignore */ }
   const s = seed();
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ }
