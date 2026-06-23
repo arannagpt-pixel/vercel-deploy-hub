@@ -547,19 +547,20 @@ function ResellerDashboard() {
                 </div>
                 {!me.hidePrices && (
                   <div className="flex items-center justify-between text-sm pt-3" style={{ borderTop: "1px solid #1e293b" }}>
-                    <span className="text-slate-300">Price × {safeQty}</span>
+                    <span className="text-slate-300">{t("priceX", { n: safeQty })}</span>
                     <span className="text-white font-bold font-mono-num">{fmt(total)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between text-sm mt-2">
-                  <span className="text-slate-300">Your Balance</span>
+                  <span className="text-slate-300">{t("yourBalance")}</span>
                   <span className="font-bold font-mono-num" style={{ color: "#facc15" }}>{fmt(me.balance)}</span>
                 </div>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => { setConfirm(null); setQty(1); }} className="flex-1 h-11 rounded-xl text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>Cancel</button>
-                <button onClick={() => buy(confirm.product, confirm.plan)} className="flex-1 h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Buy {safeQty} Key{safeQty > 1 ? "s" : ""}</button>
+                <button onClick={() => { setConfirm(null); setQty(1); }} className="flex-1 h-11 rounded-xl text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>{t("cancel")}</button>
+                <button onClick={() => buy(confirm.product, confirm.plan)} className="flex-1 h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>{t(safeQty > 1 ? "buyKeys" : "buyKey", { n: safeQty })}</button>
               </div>
+
             </Modal>
           );
         })()
