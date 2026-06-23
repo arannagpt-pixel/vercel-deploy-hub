@@ -24,12 +24,13 @@ export const Route = createFileRoute("/reseller")({
   component: ResellerDashboard,
 });
 
-const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  safe:        { label: "Safe",        color: "#4ade80", bg: "#22c55e15", border: "#22c55e40" },
-  on_process:  { label: "On Process",  color: "#fbbf24", bg: "#00d4aa15", border: "#00d4aa40" },
-  maintenance: { label: "Maintenance", color: "#fb923c", bg: "#f9731615", border: "#f9731640" },
-  unsafe:      { label: "Unsafe",      color: "#ef4444", bg: "#ef444415", border: "#ef444440" },
+const STATUS_CFG: Record<string, { labelKey: "st_safe" | "st_on_process" | "st_maintenance" | "st_unsafe"; color: string; bg: string; border: string }> = {
+  safe:        { labelKey: "st_safe",        color: "#4ade80", bg: "#22c55e15", border: "#22c55e40" },
+  on_process:  { labelKey: "st_on_process",  color: "#fbbf24", bg: "#00d4aa15", border: "#00d4aa40" },
+  maintenance: { labelKey: "st_maintenance", color: "#fb923c", bg: "#f9731615", border: "#f9731640" },
+  unsafe:      { labelKey: "st_unsafe",      color: "#ef4444", bg: "#ef444415", border: "#ef444440" },
 };
+
 
 function ResellerDashboard() {
   const navigate = useNavigate();
