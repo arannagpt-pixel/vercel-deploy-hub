@@ -142,6 +142,7 @@ function AdminDashboard() {
       {tab === "products" && <ProductsTab />}
       {tab === "resellers" && <ResellersTab />}
       {tab === "announcements" && <AnnouncementsTab />}
+      {tab === "settings" && <SettingsTab />}
     </PanelShell>
   );
 }
