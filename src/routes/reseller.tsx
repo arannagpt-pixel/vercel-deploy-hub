@@ -314,7 +314,7 @@ function ResellerDashboard() {
                           className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md"
                           style={{ background: "rgba(30,41,59,0.8)", color: "#cbd5e1" }}
                         >
-                          <Download className="w-3 h-3" /> Download
+                          <Download className="w-3 h-3" /> {t("download")}
                         </a>
                       )}
                     </div>
