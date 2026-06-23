@@ -258,20 +258,20 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
   const upd = <K extends keyof Product>(k: K, val: Product[K]) => setV((x) => ({ ...x, [k]: val }));
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col items-center gap-3">
         <div
-          className="h-16 w-16 rounded-full flex items-center justify-center overflow-hidden shrink-0"
-          style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)" }}
+          className="h-24 w-24 rounded-full flex items-center justify-center overflow-hidden shrink-0"
+          style={{ background: "#0d1117", border: "1.5px solid rgba(0,212,170,0.35)", boxShadow: "0 0 20px rgba(0,212,170,0.15)" }}
         >
           {v.imageUrl ? (
             <img src={v.imageUrl} alt="logo" className="h-full w-full object-cover" />
           ) : (
-            <Package className="w-6 h-6 text-gray-600" />
+            <Package className="w-8 h-8 text-gray-600" />
           )}
         </div>
-        <div className="flex-1 space-y-2">
+        <div className="flex items-center gap-2">
           <label
-            className="inline-flex items-center justify-center w-full h-9 px-3 rounded-lg text-[11px] font-bold uppercase tracking-widest cursor-pointer"
+            className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-[11px] font-bold uppercase tracking-widest cursor-pointer"
             style={{ background: "rgba(0,212,170,0.1)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}
           >
             Upload logo
@@ -292,13 +292,15 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
             <button
               type="button"
               onClick={() => upd("imageUrl", "")}
-              className="text-[10px] text-red-400 uppercase tracking-widest font-bold"
+              className="inline-flex items-center justify-center h-9 px-3 rounded-lg text-[11px] font-bold uppercase tracking-widest"
+              style={{ background: "rgba(239,68,68,0.1)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.25)" }}
             >
               Remove
             </button>
           )}
         </div>
       </div>
+      
       
       <Input label="Name" value={v.name} onChange={(x) => upd("name", x)} />
       <Input label="Support Device" value={v.game} onChange={(x) => upd("game", x)} />
