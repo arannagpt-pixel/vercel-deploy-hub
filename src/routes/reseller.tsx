@@ -475,10 +475,10 @@ function ResellerDashboard() {
 
       {tab === "txns" && (
         <div className="space-y-2">
-          {myTxns.map((t) => {
-            const credit = t.type === "credit";
+          {myTxns.map((tx) => {
+            const credit = tx.type === "credit";
             return (
-              <div key={t.id} className="rounded-xl p-3 flex items-center gap-3" style={surface as React.CSSProperties}>
+              <div key={tx.id} className="rounded-xl p-3 flex items-center gap-3" style={surface as React.CSSProperties}>
                 <div
                   className="shrink-0 w-9 h-9 rounded-lg inline-flex items-center justify-center"
                   style={{
@@ -489,16 +489,17 @@ function ResellerDashboard() {
                   <ArrowDownCircle className="w-4 h-4" style={{ color: credit ? "#00d4aa" : "#ef4444", transform: credit ? "rotate(180deg)" : "none" }} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-zinc-200 truncate">{t.note}</div>
-                  <div className="text-[10px] text-zinc-500 mt-0.5">{fmtDate(t.createdAt)}</div>
+                  <div className="text-xs font-semibold text-zinc-200 truncate">{tx.note}</div>
+                  <div className="text-[10px] text-zinc-500 mt-0.5">{fmtDate(tx.createdAt)}</div>
                 </div>
                 <div className="text-sm font-bold font-mono-num shrink-0" style={{ color: credit ? "#00d4aa" : "#fca5a5" }}>
-                  {credit ? "+" : "−"}{fmt(t.amount)}
+                  {credit ? "+" : "−"}{fmt(tx.amount)}
                 </div>
               </div>
             );
           })}
-          {myTxns.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">No transactions yet.</div>}
+          {myTxns.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">{t("noTxns")}</div>}
+
         </div>
       )}
 
