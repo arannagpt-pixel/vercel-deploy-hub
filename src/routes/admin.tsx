@@ -115,7 +115,7 @@ function AdminDashboard() {
           <input
             value={orderSearch}
             onChange={(e) => setOrderSearch(e.target.value)}
-            placeholder="Search by product name, key, or reseller..."
+            placeholder={t("a_searchOrders")}
             className="w-full rounded-xl px-3 py-2 text-sm text-white outline-none mb-2"
             style={surface as React.CSSProperties}
           />
