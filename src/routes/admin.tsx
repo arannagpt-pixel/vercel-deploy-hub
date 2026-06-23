@@ -299,7 +299,7 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
           )}
         </div>
       </div>
-      <Input label="Logo URL (or upload above)" value={v.imageUrl} onChange={(x) => upd("imageUrl", x)} />
+      
       <Input label="Name" value={v.name} onChange={(x) => upd("name", x)} />
       <Input label="Support Device" value={v.game} onChange={(x) => upd("game", x)} />
       <Input label="Download URL" value={v.downloadUrl} onChange={(x) => upd("downloadUrl", x)} />
