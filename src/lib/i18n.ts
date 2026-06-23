@@ -55,6 +55,9 @@ const en: Dict = {
   searchOrders: "Search by product name or key...",
   completed: "Completed",
   days: "days",
+  duration1Day: "1 Day",
+  durationDaysN: "{n} Days",
+
   noOrders: "No orders yet.",
   subSellerCount: "{n} sub-seller",
   subSellerCountPlural: "{n} sub-sellers",
