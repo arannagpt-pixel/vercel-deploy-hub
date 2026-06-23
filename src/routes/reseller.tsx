@@ -142,6 +142,7 @@ function ResellerDashboard() {
     setConfirm(null);
     setQty(1);
     setLastKeys(keys);
+    toast.success(`Purchase successful — ${keys.length} key${keys.length > 1 ? "s" : ""} delivered`);
   };
 
   const addSub = () => {
