@@ -497,11 +497,12 @@ function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Pla
 
 
 function KeysEditor({ keys, onSave }: { keys: string[]; onSave: (k: string[]) => void }) {
+  const t = useT();
   const [text, setText] = useState(keys.join("\n"));
   const parsed = text.split("\n").map((s) => s.trim()).filter(Boolean);
   return (
     <div className="space-y-3">
-      <div className="text-[11px] text-gray-400">Paste keys, one per line. Each key is sold once and removed from the pool after purchase.</div>
+      <div className="text-[11px] text-gray-400">{t("a_pasteKeys")}</div>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -511,11 +512,12 @@ function KeysEditor({ keys, onSave }: { keys: string[]; onSave: (k: string[]) =>
         style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
       />
       <div className="flex items-center justify-between text-[11px] text-gray-500">
-        <span>{parsed.length} key{parsed.length === 1 ? "" : "s"}</span>
-        <button type="button" onClick={() => setText("")} className="text-red-400 font-bold uppercase tracking-widest">Clear</button>
+        <span>{t(parsed.length === 1 ? "a_keyCount" : "a_keyCountPlural", { n: parsed.length })}</span>
+        <button type="button" onClick={() => setText("")} className="text-red-400 font-bold uppercase tracking-widest">{t("a_clear")}</button>
       </div>
       <button onClick={() => onSave(parsed)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
-        Save Keys
+        {t("a_saveKeys")}
+
       </button>
     </div>
   );
