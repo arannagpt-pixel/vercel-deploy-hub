@@ -17,7 +17,10 @@ export const Route = createFileRoute("/admin")({
 const STATUSES = ["safe", "on_process", "maintenance", "unsafe"] as const;
 
 function AdminDashboard() {
+  const t = useT();
+  const td = useTData();
   const navigate = useNavigate();
+
   const session = useDemo((s) => s.session);
   const resellers = useDemo((s) => s.resellers);
   const products = useDemo((s) => s.products);
