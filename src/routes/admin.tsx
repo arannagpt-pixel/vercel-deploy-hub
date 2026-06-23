@@ -191,7 +191,7 @@ function ProductsTab() {
           <div key={p.id} className="rounded-xl p-3 flex items-center justify-between gap-3" style={surface as React.CSSProperties}>
             <div className="flex items-center gap-3 min-w-0">
               <div
-                className="h-12 w-12 rounded-lg flex items-center justify-center overflow-hidden shrink-0"
+                className="h-12 w-12 rounded-full flex items-center justify-center overflow-hidden shrink-0"
                 style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}
               >
                 {p.imageUrl ? (
