@@ -341,7 +341,7 @@ function ResellerDashboard() {
                           </div>
                           <div className="flex flex-col items-end gap-1.5 shrink-0">
                             <p className="text-[11px] font-semibold" style={{ color: out ? "#ef4444" : low ? "#fb923c" : "#94a3b8" }}>
-                              {out ? "Out of stock" : `${pl.stock} keys left`}
+                              {out ? t("outOfStock") : t("keysLeft", { n: pl.stock })}
                             </p>
                             <button
                               type="button"
