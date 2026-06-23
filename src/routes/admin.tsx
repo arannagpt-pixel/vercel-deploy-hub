@@ -776,11 +776,11 @@ function AnnouncementsTab() {
   return (
     <>
       <div className="rounded-2xl p-4 mb-4" style={surface as React.CSSProperties}>
-        <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">New Announcement</h2>
+        <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">{t("a_newAnnouncement")}</h2>
         <div className="space-y-3">
-          <Input label="Title" value={title} onChange={setTitle} />
+          <Input label={t("a_title")} value={title} onChange={setTitle} />
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>Body</label>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>{t("a_body")}</label>
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
@@ -790,8 +790,9 @@ function AnnouncementsTab() {
             />
           </div>
           <button onClick={add} className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
-            <Plus className="w-3.5 h-3.5" /> Publish
+            <Plus className="w-3.5 h-3.5" /> {t("a_publish")}
           </button>
+
         </div>
       </div>
 
