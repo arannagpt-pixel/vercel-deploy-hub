@@ -141,9 +141,7 @@ export function useDemo<T>(selector: (s: DemoState) => T): T {
   );
 }
 
-// Admin creds (demo)
-export const ADMIN_EMAIL = "admin@nm.com";
-export const ADMIN_PASSWORD = "admin";
+// Admin creds live in state (state.adminCreds) so they can be updated from the admin panel.
 
 export function resetDemo() {
   state = seed();
