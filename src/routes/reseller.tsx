@@ -627,7 +627,7 @@ function ResellerDashboard() {
                 <div className="text-[10px] text-gray-500 mt-2">{fmtDate(a.createdAt)}</div>
               </div>
             ))}
-            {anns.filter((a) => a.active).length === 0 && <div className="text-center py-8 text-sm text-gray-500">No updates.</div>}
+            {anns.filter((a) => a.active).length === 0 && <div className="text-center py-8 text-sm text-gray-500">{t("noUpdates")}</div>}
           </div>
         </Modal>
       )}
