@@ -78,11 +78,11 @@ function AdminDashboard() {
 
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Section title="Recent Orders">
+            <Section title={t("a_recentOrders")}>
               {orders.slice(0, 5).map((o) => (
                 <div key={o.id} className="flex items-center justify-between py-2 border-t first:border-t-0" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
                   <div className="min-w-0">
-                    <div className="text-sm text-white truncate">{o.productName}</div>
+                    <div className="text-sm text-white truncate">{td(o.productName)}</div>
                     <div className="text-xs text-gray-500">{o.resellerName} · {fmtDate(o.createdAt)}</div>
                   </div>
                   <div className="text-right">
@@ -91,10 +91,11 @@ function AdminDashboard() {
                   </div>
                 </div>
               ))}
-              {orders.length === 0 && <div className="text-sm text-gray-500 text-center py-6">No orders.</div>}
+              {orders.length === 0 && <div className="text-sm text-gray-500 text-center py-6">{t("a_noOrders")}</div>}
             </Section>
 
-            <Section title="Top Resellers (by balance)">
+            <Section title={t("a_topResellers")}>
+
               {[...resellers].sort((a, b) => b.balance - a.balance).slice(0, 5).map((r) => (
                 <div key={r.id} className="flex items-center justify-between py-2 border-t first:border-t-0" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
                   <div>
