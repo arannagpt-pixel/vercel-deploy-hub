@@ -182,9 +182,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function ProductsTab() {
+  const t = useT();
+  const td = useTData();
   const products = useDemo((s) => s.products);
   const [edit, setEdit] = useState<Product | null>(null);
   const blank = (): Product => ({ id: 0, name: "", game: "", imageUrl: "", downloadUrl: "", status: "safe", plans: [] });
+
 
   return (
     <>
