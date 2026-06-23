@@ -468,7 +468,7 @@ function ResellerDashboard() {
                 <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
             ))}
-            {subOrders.length === 0 && <div className="text-center py-8 text-sm text-gray-500">No sub-seller orders.</div>}
+            {subOrders.length === 0 && <div className="text-center py-8 text-sm text-gray-500">{t("noSubOrders")}</div>}
           </div>
         </>
       )}
