@@ -606,8 +606,9 @@ function ResellerDashboard() {
               return (
                 <div key={p.id} className="flex items-center justify-between rounded-xl p-2.5" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
                   <div>
-                    <div className="text-xs text-gray-500">{p.game}</div>
-                    <div className="text-sm text-white">{p.name}</div>
+                    <div className="text-xs text-gray-500">{td(p.game)}</div>
+                    <div className="text-sm text-white">{td(p.name)}</div>
+
                   </div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
                     style={{ background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
