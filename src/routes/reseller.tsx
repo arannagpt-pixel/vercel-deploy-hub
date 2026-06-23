@@ -449,7 +449,7 @@ function ResellerDashboard() {
                     }}
                     className="text-[10px] font-bold uppercase tracking-widest mt-1 hover:underline" style={{ color: "#60a5fa" }}
                   >
-                    Top up
+                    {t("topUp")}
                   </button>
                 </div>
               </div>
