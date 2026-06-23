@@ -698,31 +698,31 @@ function ResellerForm({ value, onSave }: { value: Reseller; onSave: (r: Reseller
   };
   return (
     <div className="space-y-3">
-      <Input label="Username" value={v.username} onChange={(x) => upd("username", x)} />
-      <Input label="Email" type="email" value={v.email} onChange={(x) => upd("email", x)} />
-      <Input label="Password" value={v.password} onChange={(x) => upd("password", x)} />
-      <Input label="Balance" type="number" value={String(v.balance)} onChange={(x) => upd("balance", parseFloat(x) || 0)} />
+      <Input label={t("a_username")} value={v.username} onChange={(x) => upd("username", x)} />
+      <Input label={t("a_email")} type="email" value={v.email} onChange={(x) => upd("email", x)} />
+      <Input label={t("a_password")} value={v.password} onChange={(x) => upd("password", x)} />
+      <Input label={t("a_balance")} type="number" value={String(v.balance)} onChange={(x) => upd("balance", parseFloat(x) || 0)} />
       <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-300">
         <input type="checkbox" checked={v.canCreateSubseller} onChange={(e) => upd("canCreateSubseller", e.target.checked)} />
-        Allow creating sub-sellers
+        {t("a_allowSubs")}
       </label>
       <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-300">
         <input type="checkbox" checked={!!v.hidePrices} onChange={(e) => upd("hidePrices", e.target.checked)} />
-        Hide prices from this reseller
+        {t("a_hidePrices")}
       </label>
 
       <div className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)" }}>
-        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">Per-product Access & Pricing</div>
+        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">{t("a_perProduct")}</div>
         <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
           {products.map((p) => {
             const isHidden = hidden.has(p.id);
             return (
               <div key={p.id} className="rounded-lg p-2" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.05)" }}>
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-xs font-bold text-white truncate">{p.name}</span>
+                  <span className="text-xs font-bold text-white truncate">{td(p.name)}</span>
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-gray-400">
                     <input type="checkbox" checked={isHidden} onChange={() => toggleHide(p.id)} />
-                    Hide
+                    {t("a_hide")}
                   </span>
                 </label>
                 {!isHidden && p.plans.length > 0 && (
@@ -730,11 +730,11 @@ function ResellerForm({ value, onSave }: { value: Reseller; onSave: (r: Reseller
                     {p.plans.map((pl) => (
                       <div key={pl.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-2">
                         <span className="text-[11px] text-gray-400">{pl.label}</span>
-                        <span className="text-[10px] text-gray-500">default {fmt(pl.resellerPrice)}</span>
+                        <span className="text-[10px] text-gray-500">{t("a_default", { v: fmt(pl.resellerPrice) })}</span>
                         <input
                           type="number"
                           step="0.01"
-                          placeholder="custom $"
+                          placeholder={t("a_customPlaceholder")}
                           value={overrides[String(pl.id)] !== undefined ? String(overrides[String(pl.id)]) : ""}
                           onChange={(e) => setOverride(pl.id, e.target.value)}
                           className="w-24 h-8 px-2 rounded-md text-xs outline-none"
@@ -747,15 +747,16 @@ function ResellerForm({ value, onSave }: { value: Reseller; onSave: (r: Reseller
               </div>
             );
           })}
-          {products.length === 0 && <div className="text-center py-3 text-[11px] text-gray-500">No products yet.</div>}
+          {products.length === 0 && <div className="text-center py-3 text-[11px] text-gray-500">{t("a_noProductsYet")}</div>}
         </div>
-        <div className="text-[10px] text-gray-500 mt-2">Leave custom $ empty to use default price.</div>
+        <div className="text-[10px] text-gray-500 mt-2">{t("a_leaveCustomEmpty")}</div>
       </div>
 
-      <button onClick={() => onSave(v)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Save</button>
+      <button onClick={() => onSave(v)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>{t("a_save")}</button>
     </div>
   );
 }
+
 
 function AnnouncementsTab() {
   const anns = useDemo((s) => s.announcements);
