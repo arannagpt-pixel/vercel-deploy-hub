@@ -57,9 +57,10 @@ export type DemoState = {
   txns: { id: number; resellerId: number; type: "credit" | "debit"; amount: number; note: string; createdAt: string }[];
   announcements: Announcement[];
   session: { kind: "admin" | "reseller"; id: number } | null;
+  adminCreds: { email: string; password: string };
 };
 
-const KEY = "demo_panel_state_v3";
+const KEY = "demo_panel_state_v4";
 
 function demoKeys(prefix: string, n: number): string[] {
   return Array.from({ length: n }, (_, i) => `${prefix}-${String(i + 1).padStart(4, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`);
