@@ -293,7 +293,7 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
             className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-[11px] font-bold uppercase tracking-widest cursor-pointer"
             style={{ background: "rgba(0,212,170,0.1)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}
           >
-            Upload logo
+            {t("a_uploadLogo")}
             <input
               type="file"
               accept="image/*"
