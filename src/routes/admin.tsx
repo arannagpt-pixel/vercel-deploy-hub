@@ -549,10 +549,11 @@ function ResellersTab() {
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <div className="text-sm text-gray-400">{resellers.length} resellers</div>
+        <div className="text-sm text-gray-400">{t("a_resellersCount", { n: resellers.length })}</div>
         <button onClick={() => setEdit(blank())} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
-          <Plus className="w-3.5 h-3.5" /> Add Reseller
+          <Plus className="w-3.5 h-3.5" /> {t("a_addReseller")}
         </button>
+
       </div>
 
       <div className="space-y-2">
