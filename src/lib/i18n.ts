@@ -177,3 +177,62 @@ export function useT() {
     return format(d[key] ?? en[key] ?? key, params);
   };
 }
+
+// Auto-translation of common admin-entered strings (product names, support devices, etc.)
+// Keys are lowercased trimmed source strings.
+const dataZhMap: Record<string, string> = {
+  "android non root": "安卓 免Root",
+  "android root": "安卓 Root",
+  "android": "安卓",
+  "ios non jailbreak": "iOS 免越狱",
+  "ios jailbreak": "iOS 越狱",
+  "ios": "iOS",
+  "pc": "电脑",
+  "windows": "Windows",
+  "emulator": "模拟器",
+  "mobile": "手机",
+  "all device": "全部设备",
+  "all devices": "全部设备",
+  "zolo cheat": "佐罗辅助",
+  "zolo": "佐罗",
+  "cheat": "辅助",
+  "vip": "VIP",
+  "premium": "高级版",
+  "standard": "标准版",
+  "basic": "基础版",
+};
+
+export function translateData(s: string | undefined | null): string {
+  if (!s) return "";
+  if (current !== "zh") return s;
+  const key = s.trim().toLowerCase();
+  if (dataZhMap[key]) return dataZhMap[key];
+  // Try word-by-word substitution (e.g. "Zolo Cheat Pro" → "佐罗 辅助 Pro")
+  const parts = s.split(/(\s+)/);
+  let changed = false;
+  const out = parts.map((p) => {
+    const k = p.trim().toLowerCase();
+    if (k && dataZhMap[k]) { changed = true; return dataZhMap[k]; }
+    return p;
+  }).join("");
+  return changed ? out : s;
+}
+
+export function useTData() {
+  const lang = useLang();
+  return (s: string | undefined | null) => {
+    if (!s) return "";
+    if (lang !== "zh") return s;
+    const key = s.trim().toLowerCase();
+    if (dataZhMap[key]) return dataZhMap[key];
+    const parts = s.split(/(\s+)/);
+    let changed = false;
+    const out = parts.map((p) => {
+      const k = p.trim().toLowerCase();
+      if (k && dataZhMap[k]) { changed = true; return dataZhMap[k]; }
+      return p;
+    }).join("");
+    return changed ? out : s;
+  };
+}
+
