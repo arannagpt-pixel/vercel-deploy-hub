@@ -302,7 +302,7 @@ function ResellerDashboard() {
                         <h3 className="font-bold text-white text-base tracking-tight truncate">{p.name}</h3>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="w-2 h-2 rounded-full" style={{ background: cfg.color, boxShadow: online ? `0 0 8px ${cfg.color}` : "none" }} />
-                          <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{cfg.label}</span>
+                          <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{t(cfg.labelKey)}</span>
                         </div>
                       </div>
                       <p className="text-slate-500 text-[11px] font-medium uppercase tracking-wider mt-0.5 truncate">{p.game}</p>
