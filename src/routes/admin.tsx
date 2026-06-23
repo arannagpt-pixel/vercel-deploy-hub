@@ -47,7 +47,7 @@ function AdminDashboard() {
           { k: "products", label: "Products", icon: Package },
           { k: "resellers", label: "Resellers", icon: Users },
           { k: "announcements", label: "Updates", icon: Bell },
-          { k: "settings", label: "Settings", icon: Settings },
+          
         ].map(({ k, label, icon: Icon }) => (
           <button
             key={k}
