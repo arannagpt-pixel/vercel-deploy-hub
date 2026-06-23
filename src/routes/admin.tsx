@@ -406,7 +406,7 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
             </div>
           );
         })}
-        {plans.length === 0 && <div className="text-center py-4 text-[11px] text-gray-500">No variants. Add one.</div>}
+        {plans.length === 0 && <div className="text-center py-4 text-[11px] text-gray-500">{t("a_noVariants")}</div>}
       </div>
       {keysFor && (
         <Modal onClose={() => setKeysFor(null)} title={keysFor.title}>
