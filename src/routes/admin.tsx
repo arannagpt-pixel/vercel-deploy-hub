@@ -608,7 +608,7 @@ function ResellersTab() {
         </Modal>
       )}
       {view && (
-        <Modal onClose={() => setView(null)} title={`${view.username} — Activity`}>
+        <Modal onClose={() => setView(null)} title={t("a_activity", { name: view.username })}>
           <ResellerActivity reseller={view} />
         </Modal>
       )}
