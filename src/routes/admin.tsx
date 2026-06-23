@@ -321,11 +321,11 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
       </div>
       
       
-      <Input label="Name" value={v.name} onChange={(x) => upd("name", x)} />
-      <Input label="Support Device" value={v.game} onChange={(x) => upd("game", x)} />
-      <Input label="Download URL" value={v.downloadUrl} onChange={(x) => upd("downloadUrl", x)} />
+      <Input label={t("a_name")} value={v.name} onChange={(x) => upd("name", x)} />
+      <Input label={t("a_supportDevice")} value={v.game} onChange={(x) => upd("game", x)} />
+      <Input label={t("a_downloadUrl")} value={v.downloadUrl} onChange={(x) => upd("downloadUrl", x)} />
       <div>
-        <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>Status</label>
+        <label className="block text-xs font-semibold mb-1.5" style={{ color: "#a0aec0" }}>{t("a_status")}</label>
         <select
           value={v.status}
           onChange={(e) => upd("status", e.target.value as Product["status"])}
@@ -340,8 +340,9 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
         onChange={(plans) => upd("plans", plans)}
       />
       <button onClick={() => onSave(v)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
-        Save
+        {t("a_save")}
       </button>
+
     </div>
   );
 }
