@@ -152,10 +152,11 @@ function ResellerDashboard() {
   };
 
   const addSub = () => {
-    const username = prompt("Sub-seller username?");
+    const username = prompt(t("promptUsername"));
     if (!username) return;
-    const email = prompt("Email?") ?? `${username}@nm.com`;
-    const password = prompt("Password?") ?? "1234";
+    const email = prompt(t("promptEmail")) ?? `${username}@nm.com`;
+    const password = prompt(t("promptPassword")) ?? "1234";
+
     const id = nextId();
     setState((s) => ({
       ...s,
