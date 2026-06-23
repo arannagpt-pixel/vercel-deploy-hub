@@ -457,43 +457,44 @@ function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Pla
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-xs font-semibold mb-1.5 text-gray-200">Duration (days) <span className="text-amber-400">*</span></label>
+        <label className="block text-xs font-semibold mb-1.5 text-gray-200">{t("a_durationDays")} <span className="text-amber-400">*</span></label>
         <input type="number" min={1} value={days} onChange={(e) => setDays(e.target.value)}
           className="w-full h-12 px-4 rounded-xl text-sm outline-none"
           style={{ background: "#0d1117", border: "1.5px solid rgba(245,158,11,0.5)", color: "#e2e8f0" }} />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5 text-gray-200"><span className="h-2 w-2 rounded-full" style={{ background: "#f87171" }} /> Cost ($) <span className="text-amber-400">*</span></label>
+          <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5 text-gray-200"><span className="h-2 w-2 rounded-full" style={{ background: "#f87171" }} /> {t("a_costDollar")} <span className="text-amber-400">*</span></label>
           <input type="number" step="0.01" value={cost} onChange={(e) => setCost(e.target.value)}
             className="w-full h-12 px-4 rounded-xl text-sm outline-none"
             style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }} />
-          <div className="text-[11px] text-gray-500 mt-1">Your purchase cost</div>
+          <div className="text-[11px] text-gray-500 mt-1">{t("a_purchaseCost")}</div>
         </div>
         <div>
-          <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5 text-gray-200"><span className="h-2 w-2 rounded-full" style={{ background: "#4ade80" }} /> Profit ($) <span className="text-amber-400">*</span></label>
+          <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5 text-gray-200"><span className="h-2 w-2 rounded-full" style={{ background: "#4ade80" }} /> {t("a_profitDollar")} <span className="text-amber-400">*</span></label>
           <input type="number" step="0.01" value={profit} onChange={(e) => setProfit(e.target.value)}
             className="w-full h-12 px-4 rounded-xl text-sm outline-none"
             style={{ background: "#0d1117", border: "1.5px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }} />
-          <div className="text-[11px] text-gray-500 mt-1">Your margin / earning</div>
+          <div className="text-[11px] text-gray-500 mt-1">{t("a_yourMargin")}</div>
         </div>
       </div>
       <div className="rounded-xl p-3 flex items-center justify-between" style={{ background: "rgba(245,158,11,0.05)", border: "1px dashed rgba(245,158,11,0.5)" }}>
         <div>
-          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">Reseller will see</div>
-          <div className="text-[11px] text-gray-400">Cost + Profit = Total Sell Price</div>
+          <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">{t("a_resellerWillSee")}</div>
+          <div className="text-[11px] text-gray-400">{t("a_costProfitTotal")}</div>
         </div>
         <div className="text-2xl font-black" style={{ color: "#f59e0b" }}>${sell.toFixed(2)}</div>
       </div>
       <button onClick={save} className="w-full h-12 rounded-xl text-sm font-black tracking-tight" style={goldBtn}>
-        Save Changes
+        {t("a_saveChanges")}
       </button>
       <button onClick={onCancel} className="w-full h-12 rounded-xl text-sm font-semibold text-gray-300" style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.15)" }}>
-        Cancel
+        {t("a_cancel")}
       </button>
     </div>
   );
 }
+
 
 function KeysEditor({ keys, onSave }: { keys: string[]; onSave: (k: string[]) => void }) {
   const [text, setText] = useState(keys.join("\n"));
