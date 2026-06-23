@@ -348,7 +348,9 @@ function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) =
 }
 
 function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[]) => void }) {
+  const t = useT();
   const update = (id: number, patch: Partial<Plan>) =>
+
     onChange(plans.map((p) => (p.id === id ? { ...p, ...patch } : p)));
   const remove = (id: number) => onChange(plans.filter((p) => p.id !== id));
   const add = () => {
