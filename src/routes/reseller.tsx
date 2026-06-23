@@ -454,7 +454,7 @@ function ResellerDashboard() {
                 </div>
               </div>
             ))}
-            {subSellers.length === 0 && <div className="text-center py-12 text-sm text-gray-500">No sub-sellers yet.</div>}
+            {subSellers.length === 0 && <div className="text-center py-12 text-sm text-gray-500">{t("noSubSellers")}</div>}
           </div>
 
           <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Sub-seller Sales</h2>
