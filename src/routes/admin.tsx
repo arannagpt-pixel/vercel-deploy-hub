@@ -759,7 +759,9 @@ function ResellerForm({ value, onSave }: { value: Reseller; onSave: (r: Reseller
 
 
 function AnnouncementsTab() {
+  const t = useT();
   const anns = useDemo((s) => s.announcements);
+
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const add = () => {
