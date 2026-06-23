@@ -240,7 +240,7 @@ function ProductsTab() {
                 <Pencil className="w-4 h-4 text-gray-300" />
               </button>
               <button
-                onClick={() => { if (confirm(`Delete ${p.name}?`)) setState((s) => ({ ...s, products: s.products.filter((x) => x.id !== p.id) })); }}
+                onClick={() => { if (confirm(t("a_confirmDelete", { name: p.name }))) setState((s) => ({ ...s, products: s.products.filter((x) => x.id !== p.id) })); }}
                 className="h-9 w-9 rounded-lg flex items-center justify-center"
                 style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}
               >
