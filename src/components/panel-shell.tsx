@@ -2,7 +2,9 @@ import { ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { setState } from "@/lib/demo-store";
+import { useLang, setLang } from "@/lib/i18n";
 import logoAsset from "@/assets/nmvip-logo.jpg";
+
 
 export function PanelShell({
   title,
