@@ -432,7 +432,7 @@ function ResellerDashboard() {
                   <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(s.balance)}</div>
                   <button
                     onClick={() => {
-                      const amt = parseFloat(prompt("Top-up amount?") ?? "0");
+                      const amt = parseFloat(prompt(t("promptTopUp")) ?? "0");
                       if (!amt || amt <= 0 || amt > me.balance) return;
                       setState((st) => ({
                         ...st,
