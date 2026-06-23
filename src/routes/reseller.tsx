@@ -395,7 +395,7 @@ function ResellerDashboard() {
                     </span>
                   </div>
                   <div className="text-sm font-bold text-white truncate">{o.productName}</div>
-                  <div className="text-[10px] text-zinc-500 mt-0.5">{o.durationDays} days · {fmtDate(o.createdAt)}</div>
+                  <div className="text-[10px] text-zinc-500 mt-0.5">{o.durationDays} {t("days")} · {fmtDate(o.createdAt)}</div>
                 </div>
                 <div className="text-sm font-bold font-mono-num shrink-0" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
