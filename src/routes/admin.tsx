@@ -252,7 +252,7 @@ function ProductsTab() {
       </div>
 
       {edit && (
-        <Modal onClose={() => setEdit(null)} title={edit.id ? "Edit Product" : "Add Product"}>
+        <Modal onClose={() => setEdit(null)} title={edit.id ? t("a_editProduct") : t("a_addProduct")}>
           <ProductForm
             value={edit}
             onSave={(v) => {
