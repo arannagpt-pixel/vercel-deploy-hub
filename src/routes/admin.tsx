@@ -70,11 +70,12 @@ function AdminDashboard() {
       {tab === "overview" && (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-6">
-            <Stat label="Total Profit" value={fmt(totals.profit)} color="#4ade80" hero />
-            <Stat label="Revenue" value={fmt(totals.revenue)} color="#00d4aa" />
-            <Stat label="Cost" value={fmt(totals.cost)} color="#fca5a5" />
-            <Stat label="Orders" value={String(totals.orderCount)} color="#60a5fa" />
+            <Stat label={t("a_totalProfit")} value={fmt(totals.profit)} color="#4ade80" hero />
+            <Stat label={t("a_revenue")} value={fmt(totals.revenue)} color="#00d4aa" />
+            <Stat label={t("a_cost")} value={fmt(totals.cost)} color="#fca5a5" />
+            <Stat label={t("a_ordersCount")} value={String(totals.orderCount)} color="#60a5fa" />
           </div>
+
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Section title="Recent Orders">
