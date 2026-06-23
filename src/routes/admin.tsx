@@ -436,7 +436,9 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
 }
 
 function VariantForm({ value, onSave, onCancel }: { value: Plan; onSave: (p: Plan) => void; onCancel: () => void }) {
+  const t = useT();
   const [days, setDays] = useState(String(value.durationDays || 1));
+
   const [cost, setCost] = useState(String(value.costPrice));
   const [profit, setProfit] = useState(String(+(value.resellerPrice - value.costPrice).toFixed(2)));
   const dN = parseInt(days) || 1;
