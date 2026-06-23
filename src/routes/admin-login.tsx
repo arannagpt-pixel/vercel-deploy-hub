@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { ADMIN_EMAIL, ADMIN_PASSWORD, setState } from "@/lib/demo-store";
 import { Loader2 } from "lucide-react";
-import logoAsset from "@/assets/nmvip-logo.jpg.asset.json";
+import logoAsset from "@/assets/nmvip-logo.jpg";
 
 export const Route = createFileRoute("/admin-login")({
   head: () => ({ meta: [{ title: "Admin Login — @NMVIPSTORE" }] }),
@@ -51,7 +51,7 @@ function AdminLogin() {
               boxShadow: "0 0 30px rgba(0,212,170,0.25)",
             }}
           >
-            <img src={logoAsset.url} alt="@NMVIPSTORE" className="w-full h-full object-cover" />
+            <img src={logoAsset} alt="@NMVIPSTORE" className="w-full h-full object-cover" />
           </span>
           <h1 className="text-2xl font-black tracking-widest uppercase text-white">
             ADMIN <span style={{ color: "#00d4aa" }}>PANEL</span>
