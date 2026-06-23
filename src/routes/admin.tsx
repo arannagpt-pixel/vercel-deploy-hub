@@ -802,7 +802,7 @@ function AnnouncementsTab() {
             <div className="min-w-0">
               <div className="text-sm font-bold text-white">{a.title}</div>
               <div className="text-xs text-gray-400 mt-1">{a.body}</div>
-              <div className="text-[10px] text-gray-500 mt-2">{fmtDate(a.createdAt)} · {a.active ? "ACTIVE" : "HIDDEN"}</div>
+              <div className="text-[10px] text-gray-500 mt-2">{fmtDate(a.createdAt)} · {a.active ? t("a_active") : t("a_hidden")}</div>
             </div>
             <div className="flex gap-1">
               <button
@@ -810,8 +810,9 @@ function AnnouncementsTab() {
                 className="text-[10px] font-bold px-2 h-7 rounded-lg uppercase tracking-widest"
                 style={{ background: "rgba(0,212,170,0.1)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}
               >
-                {a.active ? "Hide" : "Show"}
+                {a.active ? t("a_hide") : t("a_show")}
               </button>
+
               <button
                 onClick={() => setState((s) => ({ ...s, announcements: s.announcements.filter((x) => x.id !== a.id) }))}
                 className="h-7 w-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}
