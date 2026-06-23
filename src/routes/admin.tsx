@@ -578,7 +578,7 @@ function ResellersTab() {
                 }}
                 className="text-xs font-bold px-3 h-9 rounded-lg" style={{ background: "rgba(96,165,250,0.1)", color: "#60a5fa", border: "1px solid rgba(96,165,250,0.25)" }}
               >
-                {fmt(r.balance)} · Top up
+                {fmt(r.balance)} · {t("a_topUp")}
               </button>
               <button onClick={() => setEdit(r)} className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <Pencil className="w-4 h-4 text-gray-300" />
