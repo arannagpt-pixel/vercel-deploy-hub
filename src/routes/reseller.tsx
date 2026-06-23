@@ -5,16 +5,18 @@ import {
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtSuffix, fmtDate, nextId, getState, type Product, type Plan } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
+import { useT, tr } from "@/lib/i18n";
 import { toast } from "sonner";
 
-const copyText = async (text: string, label = "Key") => {
+const copyText = async (text: string, label?: string) => {
   try {
     await navigator.clipboard.writeText(text);
-    toast.success(`${label} copied!`);
+    toast.success(label ?? tr("keyCopied"));
   } catch {
-    toast.error("Failed to copy");
+    toast.error(tr("copyFailed"));
   }
 };
+
 
 export const Route = createFileRoute("/reseller")({
   ssr: false,
