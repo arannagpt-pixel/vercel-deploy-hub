@@ -102,13 +102,14 @@ function ResellerDashboard() {
     const q = Math.max(1, Math.min(qty, plan.keys.length));
     const total = +(unit * q).toFixed(2);
     if (me.balance < total) {
-      alert("Insufficient balance. Contact admin to top up.");
+      alert(t("insufficient"));
       return;
     }
     if (plan.keys.length < q) {
-      alert("Out of stock.");
+      alert(t("outOfStockAlert"));
       return;
     }
+
     const keys = plan.keys.slice(0, q);
     const nowIso = new Date().toISOString();
     const newOrders = keys.map((k) => ({
