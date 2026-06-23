@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtSuffix, fmtDate, nextId, getState, type Product, type Plan } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
-import { useT, tr } from "@/lib/i18n";
+import { useT, useTData, tr } from "@/lib/i18n";
 import { toast } from "sonner";
 
 const copyText = async (text: string, label?: string) => {
@@ -34,7 +34,9 @@ const STATUS_CFG: Record<string, { labelKey: "st_safe" | "st_on_process" | "st_m
 
 function ResellerDashboard() {
   const t = useT();
+  const td = useTData();
   const navigate = useNavigate();
+
 
   const session = useDemo((s) => s.session);
   const resellers = useDemo((s) => s.resellers);
@@ -299,13 +301,13 @@ function ResellerDashboard() {
                     </div>
                     <div className="flex-1 min-w-0 py-0.5">
                       <div className="flex justify-between items-start gap-2">
-                        <h3 className="font-bold text-white text-base tracking-tight truncate">{p.name}</h3>
+                        <h3 className="font-bold text-white text-base tracking-tight truncate">{td(p.name)}</h3>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="w-2 h-2 rounded-full" style={{ background: cfg.color, boxShadow: online ? `0 0 8px ${cfg.color}` : "none" }} />
                           <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{t(cfg.labelKey)}</span>
                         </div>
                       </div>
-                      <p className="text-slate-500 text-[11px] font-medium uppercase tracking-wider mt-0.5 truncate">{p.game}</p>
+                      <p className="text-slate-500 text-[11px] font-medium uppercase tracking-wider mt-0.5 truncate">{td(p.game)}</p>
                       {p.downloadUrl && (
                         <a
                           href={p.downloadUrl}
@@ -394,7 +396,8 @@ function ResellerDashboard() {
                       <span className="w-1 h-1 rounded-full" style={{ background: "#00d4aa" }} /> {t("completed")}
                     </span>
                   </div>
-                  <div className="text-sm font-bold text-white truncate">{o.productName}</div>
+                  <div className="text-sm font-bold text-white truncate">{td(o.productName)}</div>
+
                   <div className="text-[10px] text-zinc-500 mt-0.5">{o.durationDays} {t("days")} · {fmtDate(o.createdAt)}</div>
                 </div>
                 <div className="text-sm font-bold font-mono-num shrink-0" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
@@ -463,7 +466,7 @@ function ResellerDashboard() {
               <div key={o.id} className="rounded-xl p-3 flex items-center justify-between" style={surface as React.CSSProperties}>
                 <div className="min-w-0">
                   <div className="text-xs text-gray-500">#{o.id} · {o.resellerName} · {fmtDate(o.createdAt)}</div>
-                  <div className="text-sm font-bold text-white truncate">{o.productName}</div>
+                  <div className="text-sm font-bold text-white truncate">{td(o.productName)}</div>
                 </div>
                 <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
@@ -512,7 +515,7 @@ function ResellerDashboard() {
           const total = +(unit * safeQty).toFixed(2);
           return (
             <Modal onClose={() => { setConfirm(null); setQty(1); }} title={t("confirmOrder")}>
-              <p className="text-xs text-gray-400 -mt-2 mb-4">{confirm.product.name} · {confirm.plan.durationDays === 1 ? t("duration1Day") : t("durationDaysN", { n: confirm.plan.durationDays })}</p>
+              <p className="text-xs text-gray-400 -mt-2 mb-4">{td(confirm.product.name)} · {confirm.plan.durationDays === 1 ? t("duration1Day") : t("durationDaysN", { n: confirm.plan.durationDays })}</p>
               <div className="rounded-2xl p-4 mb-4" style={{ background: "rgba(15,23,42,0.6)", border: "1px solid #1e293b" }}>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{t("quantity")}</span>
@@ -603,8 +606,9 @@ function ResellerDashboard() {
               return (
                 <div key={p.id} className="flex items-center justify-between rounded-xl p-2.5" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
                   <div>
-                    <div className="text-xs text-gray-500">{p.game}</div>
-                    <div className="text-sm text-white">{p.name}</div>
+                    <div className="text-xs text-gray-500">{td(p.game)}</div>
+                    <div className="text-sm text-white">{td(p.name)}</div>
+
                   </div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
                     style={{ background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
