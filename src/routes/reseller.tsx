@@ -466,7 +466,7 @@ function ResellerDashboard() {
               <div key={o.id} className="rounded-xl p-3 flex items-center justify-between" style={surface as React.CSSProperties}>
                 <div className="min-w-0">
                   <div className="text-xs text-gray-500">#{o.id} · {o.resellerName} · {fmtDate(o.createdAt)}</div>
-                  <div className="text-sm font-bold text-white truncate">{o.productName}</div>
+                  <div className="text-sm font-bold text-white truncate">{td(o.productName)}</div>
                 </div>
                 <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
