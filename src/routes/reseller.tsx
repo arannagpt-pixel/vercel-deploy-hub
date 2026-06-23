@@ -408,7 +408,7 @@ function ResellerDashboard() {
               </div>
             </div>
           ))}
-          {myOrders.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">No orders yet.</div>}
+          {myOrders.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">{t("noOrders")}</div>}
         </div>
       )}
 
