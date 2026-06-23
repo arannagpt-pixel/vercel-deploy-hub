@@ -349,8 +349,7 @@ function PlansEditor({ plans, onChange }: { plans: Plan[]; onChange: (p: Plan[])
         {plans.map((p) => (
           <div key={p.id} className="rounded-lg p-2" style={{ background: "#161a22", border: "1px solid rgba(255,255,255,0.05)" }}>
             <div className="grid grid-cols-2 gap-2">
-              <MiniInput label="Label" value={p.label} onChange={(x) => update(p.id, { label: x })} />
-              <MiniInput label="Days" type="number" value={String(p.durationDays)} onChange={(x) => update(p.id, { durationDays: parseInt(x) || 1 })} />
+              <MiniInput label="Days" value={p.label} onChange={(x) => update(p.id, { label: x, durationDays: parseInt(x) || p.durationDays })} />
               <MiniInput label="Cost" type="number" value={String(p.costPrice)} onChange={(x) => update(p.id, { costPrice: parseFloat(x) || 0 })} />
               <MiniInput label="Sell" type="number" value={String(p.resellerPrice)} onChange={(x) => update(p.id, { resellerPrice: parseFloat(x) || 0 })} />
               <div className="col-span-2 flex items-center gap-2 pt-1">
