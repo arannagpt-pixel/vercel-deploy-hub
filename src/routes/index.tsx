@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { getState, setState } from "@/lib/demo-store";
-import logoAsset from "@/assets/nmvip-logo.jpg.asset.json";
+import logoAsset from "@/assets/nmvip-logo.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -63,7 +63,7 @@ function ResellerLogin() {
               border: "1px solid rgba(0,212,170,0.35)",
             }}
           >
-            <img src={logoAsset.url} alt="@NMVIPSTORE" className="w-full h-full object-cover" />
+            <img src={logoAsset} alt="@NMVIPSTORE" className="w-full h-full object-cover" />
           </span>
           <h1 className="text-2xl font-black tracking-widest uppercase text-white">
             @<span style={{ color: "#00d4aa" }}>NMVIPSTORE</span>

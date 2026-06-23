@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { setState } from "@/lib/demo-store";
-import logoAsset from "@/assets/nmvip-logo.jpg.asset.json";
+import logoAsset from "@/assets/nmvip-logo.jpg";
 
 export function PanelShell({
   title,
@@ -32,7 +32,7 @@ export function PanelShell({
           border: "1px solid rgba(0,212,170,0.3)",
         }}
       >
-        <img src={logoAsset.url} alt="NM VIP STORE" className="w-full h-full object-cover" />
+        <img src={logoAsset} alt="NM VIP STORE" className="w-full h-full object-cover" />
       </span>
       <span className="text-sm font-bold tracking-tight text-white">{brandLabel}</span>
     </>
