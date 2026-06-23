@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtSuffix, fmtDate, nextId, getState, type Product, type Plan } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
-import { useT, tr } from "@/lib/i18n";
+import { useT, useTData, tr } from "@/lib/i18n";
 import { toast } from "sonner";
 
 const copyText = async (text: string, label?: string) => {
