@@ -301,7 +301,7 @@ function ResellerDashboard() {
                     </div>
                     <div className="flex-1 min-w-0 py-0.5">
                       <div className="flex justify-between items-start gap-2">
-                        <h3 className="font-bold text-white text-base tracking-tight truncate">{p.name}</h3>
+                        <h3 className="font-bold text-white text-base tracking-tight truncate">{td(p.name)}</h3>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="w-2 h-2 rounded-full" style={{ background: cfg.color, boxShadow: online ? `0 0 8px ${cfg.color}` : "none" }} />
                           <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{t(cfg.labelKey)}</span>
