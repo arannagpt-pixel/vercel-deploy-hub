@@ -207,7 +207,7 @@ function ResellerDashboard() {
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(0,212,170,0.10)" }}>
                 <Radio className="w-4 h-4" style={{ color: "#00d4aa" }} />
               </span>
-              <span className="text-[10px] font-semibold text-slate-300">Live Status</span>
+              <span className="text-[10px] font-semibold text-slate-300">{t("liveStatus")}</span>
             </button>
             <button
               type="button"
