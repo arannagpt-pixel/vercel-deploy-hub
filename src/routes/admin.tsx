@@ -617,6 +617,8 @@ function ResellersTab() {
 }
 
 function ResellerActivity({ reseller }: { reseller: Reseller }) {
+  const t = useT();
+  const td = useTData();
   const orders = useDemo((s) => s.orders);
   const txns = useDemo((s) => s.txns);
   const [q, setQ] = useState("");
@@ -629,26 +631,26 @@ function ResellerActivity({ reseller }: { reseller: Reseller }) {
     })
     .sort((a, b) => b.id - a.id);
   const balanceTxns = txns
-    .filter((t) => t.resellerId === reseller.id && t.type === "credit" && t.note.toLowerCase().includes("top-up"))
+    .filter((tx) => tx.resellerId === reseller.id && tx.type === "credit" && tx.note.toLowerCase().includes("top-up"))
     .sort((a, b) => b.id - a.id);
   return (
     <div className="space-y-4">
       <div>
-        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">Balance Top-ups</div>
+        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">{t("a_balanceTopups")}</div>
         <div className="space-y-1.5 max-h-40 overflow-y-auto">
-          {balanceTxns.map((t) => (
-            <div key={t.id} className="flex items-center justify-between rounded-lg p-2" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
-              <div className="text-[11px] text-gray-400">{fmtDate(t.createdAt)}</div>
-              <div className="text-xs font-bold" style={{ color: "#00d4aa" }}>+{fmt(t.amount)}</div>
+          {balanceTxns.map((tx) => (
+            <div key={tx.id} className="flex items-center justify-between rounded-lg p-2" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
+              <div className="text-[11px] text-gray-400">{fmtDate(tx.createdAt)}</div>
+              <div className="text-xs font-bold" style={{ color: "#00d4aa" }}>+{fmt(tx.amount)}</div>
             </div>
           ))}
-          {balanceTxns.length === 0 && <div className="text-center py-2 text-[11px] text-gray-500">No top-ups yet.</div>}
+          {balanceTxns.length === 0 && <div className="text-center py-2 text-[11px] text-gray-500">{t("a_noTopups")}</div>}
         </div>
       </div>
       <div>
-        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">Orders</div>
+        <div className="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2">{t("a_orders")}</div>
         <input
-          placeholder="Search by product name or key..."
+          placeholder={t("a_searchOrdersShort")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           className="w-full h-9 px-3 rounded-lg text-xs outline-none mb-2"
@@ -658,14 +660,15 @@ function ResellerActivity({ reseller }: { reseller: Reseller }) {
           {myOrders.map((o) => (
             <div key={o.id} className="rounded-lg p-2" style={{ background: "#0d1117", border: "1px solid rgba(255,255,255,0.05)" }}>
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs font-bold text-white truncate">{o.productName} · {o.durationDays}d</div>
+                <div className="text-xs font-bold text-white truncate">{td(o.productName)} · {o.durationDays}d</div>
                 <div className="text-xs font-bold" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
               <div className="text-[10px] text-gray-500 mt-0.5">{fmtDate(o.createdAt)}</div>
               <code className="text-[10px] text-gray-400">{o.key}</code>
             </div>
           ))}
-          {myOrders.length === 0 && <div className="text-center py-2 text-[11px] text-gray-500">No orders.</div>}
+          {myOrders.length === 0 && <div className="text-center py-2 text-[11px] text-gray-500">{t("a_noOrders")}</div>}
+
         </div>
       </div>
     </div>
