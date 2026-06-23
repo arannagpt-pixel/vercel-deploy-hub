@@ -43,17 +43,18 @@ function AdminDashboard() {
   if (!session || session.kind !== "admin") return null;
 
   return (
-    <PanelShell title="" subtitle="" loginRedirect="/admin-login" brandLabel="@NMVIPSTORE" badgeLabel={null} brandClickable={false}>
+    <PanelShell title="" subtitle="" loginRedirect="/admin-login" brandLabel="@NMVIPSTORE" badgeLabel={null} brandClickable={false} showLanguageToggle>
       {/* Tabs */}
       <div className="flex gap-1 mb-5 p-1 rounded-xl overflow-x-auto" style={{ background: "#18181b", border: "1px solid #27272a" }}>
         {[
-          { k: "overview", label: "Overview", icon: DollarSign },
-          { k: "orders", label: "Orders", icon: ShoppingBag },
-          { k: "products", label: "Products", icon: Package },
-          { k: "resellers", label: "Resellers", icon: Users },
-          { k: "announcements", label: "Updates", icon: Bell },
-          
+          { k: "overview", label: t("a_overview"), icon: DollarSign },
+          { k: "orders", label: t("a_orders"), icon: ShoppingBag },
+          { k: "products", label: t("a_products"), icon: Package },
+          { k: "resellers", label: t("a_resellers"), icon: Users },
+          { k: "announcements", label: t("a_updates"), icon: Bell },
+
         ].map(({ k, label, icon: Icon }) => (
+
           <button
             key={k}
             onClick={() => setTab(k as typeof tab)}
