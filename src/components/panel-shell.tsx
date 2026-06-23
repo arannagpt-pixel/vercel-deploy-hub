@@ -2,7 +2,9 @@ import { ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { setState } from "@/lib/demo-store";
+import { useLang, setLang } from "@/lib/i18n";
 import logoAsset from "@/assets/nmvip-logo.jpg";
+
 
 export function PanelShell({
   title,
@@ -12,6 +14,8 @@ export function PanelShell({
   brandLabel = "@NMVIPSTORE",
   badgeLabel = "@NMVIPSTORE",
   brandClickable = true,
+  showLanguageToggle = false,
+
 }: {
   title: string;
   subtitle?: string;
@@ -20,8 +24,11 @@ export function PanelShell({
   brandLabel?: string;
   badgeLabel?: string | null;
   brandClickable?: boolean;
+  showLanguageToggle?: boolean;
 }) {
   const navigate = useNavigate();
+  const lang = useLang();
+
   const brandInner = (
     <>
       <span
@@ -75,6 +82,37 @@ export function PanelShell({
               >
                 {badgeLabel}
               </span>
+            )}
+            {showLanguageToggle && (
+              <div
+                className="inline-flex items-center rounded-full p-0.5"
+                style={{ background: "#0f172a", border: "1px solid #1e293b" }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setLang("en")}
+                  className="px-2 h-6 rounded-full text-[10px] font-bold tracking-wider transition-colors"
+                  style={{
+                    background: lang === "en" ? "#00d4aa" : "transparent",
+                    color: lang === "en" ? "#050505" : "#94a3b8",
+                  }}
+                  aria-label="English"
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang("zh")}
+                  className="px-2 h-6 rounded-full text-[10px] font-bold tracking-wider transition-colors"
+                  style={{
+                    background: lang === "zh" ? "#00d4aa" : "transparent",
+                    color: lang === "zh" ? "#050505" : "#94a3b8",
+                  }}
+                  aria-label="中文"
+                >
+                  中文
+                </button>
+              </div>
             )}
             <button
               type="button"

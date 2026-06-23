@@ -5,16 +5,18 @@ import {
 } from "lucide-react";
 import { useDemo, setState, fmt, fmtSuffix, fmtDate, nextId, getState, type Product, type Plan } from "@/lib/demo-store";
 import { PanelShell, surface, goldBtn } from "@/components/panel-shell";
+import { useT, tr } from "@/lib/i18n";
 import { toast } from "sonner";
 
-const copyText = async (text: string, label = "Key") => {
+const copyText = async (text: string, label?: string) => {
   try {
     await navigator.clipboard.writeText(text);
-    toast.success(`${label} copied!`);
+    toast.success(label ?? tr("keyCopied"));
   } catch {
-    toast.error("Failed to copy");
+    toast.error(tr("copyFailed"));
   }
 };
+
 
 export const Route = createFileRoute("/reseller")({
   ssr: false,
@@ -22,15 +24,18 @@ export const Route = createFileRoute("/reseller")({
   component: ResellerDashboard,
 });
 
-const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  safe:        { label: "Safe",        color: "#4ade80", bg: "#22c55e15", border: "#22c55e40" },
-  on_process:  { label: "On Process",  color: "#fbbf24", bg: "#00d4aa15", border: "#00d4aa40" },
-  maintenance: { label: "Maintenance", color: "#fb923c", bg: "#f9731615", border: "#f9731640" },
-  unsafe:      { label: "Unsafe",      color: "#ef4444", bg: "#ef444415", border: "#ef444440" },
+const STATUS_CFG: Record<string, { labelKey: "st_safe" | "st_on_process" | "st_maintenance" | "st_unsafe"; color: string; bg: string; border: string }> = {
+  safe:        { labelKey: "st_safe",        color: "#4ade80", bg: "#22c55e15", border: "#22c55e40" },
+  on_process:  { labelKey: "st_on_process",  color: "#fbbf24", bg: "#00d4aa15", border: "#00d4aa40" },
+  maintenance: { labelKey: "st_maintenance", color: "#fb923c", bg: "#f9731615", border: "#f9731640" },
+  unsafe:      { labelKey: "st_unsafe",      color: "#ef4444", bg: "#ef444415", border: "#ef444440" },
 };
 
+
 function ResellerDashboard() {
+  const t = useT();
   const navigate = useNavigate();
+
   const session = useDemo((s) => s.session);
   const resellers = useDemo((s) => s.resellers);
   const products = useDemo((s) => s.products);
@@ -97,13 +102,14 @@ function ResellerDashboard() {
     const q = Math.max(1, Math.min(qty, plan.keys.length));
     const total = +(unit * q).toFixed(2);
     if (me.balance < total) {
-      alert("Insufficient balance. Contact admin to top up.");
+      alert(t("insufficient"));
       return;
     }
     if (plan.keys.length < q) {
-      alert("Out of stock.");
+      alert(t("outOfStockAlert"));
       return;
     }
+
     const keys = plan.keys.slice(0, q);
     const nowIso = new Date().toISOString();
     const newOrders = keys.map((k) => ({
@@ -142,14 +148,15 @@ function ResellerDashboard() {
     setConfirm(null);
     setQty(1);
     setLastKeys(keys);
-    toast.success(`Purchase successful — ${keys.length} key${keys.length > 1 ? "s" : ""} delivered`);
+    toast.success(t(keys.length > 1 ? "purchaseSuccessPlural" : "purchaseSuccess", { n: keys.length }));
   };
 
   const addSub = () => {
-    const username = prompt("Sub-seller username?");
+    const username = prompt(t("promptUsername"));
     if (!username) return;
-    const email = prompt("Email?") ?? `${username}@nm.com`;
-    const password = prompt("Password?") ?? "1234";
+    const email = prompt(t("promptEmail")) ?? `${username}@nm.com`;
+    const password = prompt(t("promptPassword")) ?? "1234";
+
     const id = nextId();
     setState((s) => ({
       ...s,
@@ -158,7 +165,7 @@ function ResellerDashboard() {
   };
 
   return (
-    <PanelShell title="" subtitle="" loginRedirect="/" brandLabel="@NMVIPSTORE" badgeLabel={null} brandClickable={false}>
+    <PanelShell title="" subtitle="" loginRedirect="/" brandLabel="@NMVIPSTORE" badgeLabel={null} brandClickable={false} showLanguageToggle>
       {/* Wallet — Neo-Card Stack */}
       <div className="relative mb-8">
         {/* decorative background stack */}
@@ -173,7 +180,7 @@ function ResellerDashboard() {
 
           <div className="flex justify-between items-start mb-6 relative">
             <div>
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-widest mb-1">Available Balance</p>
+              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-widest mb-1">{t("availableBalance")}</p>
               {(() => {
                 const v = fmt(me.balance);
                 const [whole, dec] = v.split(".");
@@ -200,7 +207,7 @@ function ResellerDashboard() {
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(0,212,170,0.10)" }}>
                 <Radio className="w-4 h-4" style={{ color: "#00d4aa" }} />
               </span>
-              <span className="text-[10px] font-semibold text-slate-300">Live Status</span>
+              <span className="text-[10px] font-semibold text-slate-300">{t("liveStatus")}</span>
             </button>
             <button
               type="button"
@@ -211,7 +218,7 @@ function ResellerDashboard() {
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(0,212,170,0.10)" }}>
                 <Bell className="w-4 h-4" style={{ color: "#00d4aa" }} />
               </span>
-              <span className="text-[10px] font-semibold text-slate-300">Updates</span>
+              <span className="text-[10px] font-semibold text-slate-300">{t("updates")}</span>
               {anns.some((a) => a.active) && <span className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ background: "#fb923c", boxShadow: "0 0 6px rgba(251,146,60,0.6)" }} />}
             </button>
             <button
@@ -223,7 +230,7 @@ function ResellerDashboard() {
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(0,212,170,0.10)" }}>
                 {me.canCreateSubseller ? <Users className="w-4 h-4" style={{ color: "#00d4aa" }} /> : <ArrowDownCircle className="w-4 h-4" style={{ color: "#00d4aa" }} />}
               </span>
-              <span className="text-[10px] font-semibold text-slate-300 text-center leading-tight">{me.canCreateSubseller ? "Sub Sellers" : "Deposits"}</span>
+              <span className="text-[10px] font-semibold text-slate-300 text-center leading-tight">{me.canCreateSubseller ? t("subSellers") : t("deposits")}</span>
             </button>
           </div>
         </div>
@@ -235,10 +242,11 @@ function ResellerDashboard() {
         style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", scrollbarWidth: "none" }}
       >
         {[
-          { k: "products", label: "Products", icon: Package },
-          { k: "orders", label: "Orders", icon: ShoppingBag },
-          { k: "txns", label: "Deposits", icon: ArrowDownCircle },
-          ...(me.canCreateSubseller ? [{ k: "subs", label: "Sub Sellers", icon: Users }] : []),
+          { k: "products", label: t("products"), icon: Package },
+          { k: "orders", label: t("orders"), icon: ShoppingBag },
+          { k: "txns", label: t("deposits"), icon: ArrowDownCircle },
+          ...(me.canCreateSubseller ? [{ k: "subs", label: t("subSellers"), icon: Users }] : []),
+
         ].map(({ k, label, icon: Icon }) => {
           const active = tab === k;
           return (
@@ -266,7 +274,7 @@ function ResellerDashboard() {
           <div className="relative mb-4">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input
-              placeholder="Search products..."
+              placeholder={t("searchProducts")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full h-11 pl-10 pr-4 rounded-xl text-sm outline-none"
@@ -294,7 +302,7 @@ function ResellerDashboard() {
                         <h3 className="font-bold text-white text-base tracking-tight truncate">{p.name}</h3>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="w-2 h-2 rounded-full" style={{ background: cfg.color, boxShadow: online ? `0 0 8px ${cfg.color}` : "none" }} />
-                          <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{cfg.label}</span>
+                          <span className="text-[10px] font-bold uppercase tracking-tighter" style={{ color: cfg.color }}>{t(cfg.labelKey)}</span>
                         </div>
                       </div>
                       <p className="text-slate-500 text-[11px] font-medium uppercase tracking-wider mt-0.5 truncate">{p.game}</p>
@@ -306,7 +314,7 @@ function ResellerDashboard() {
                           className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md"
                           style={{ background: "rgba(30,41,59,0.8)", color: "#cbd5e1" }}
                         >
-                          <Download className="w-3 h-3" /> Download
+                          <Download className="w-3 h-3" /> {t("download")}
                         </a>
                       )}
                     </div>
@@ -333,7 +341,7 @@ function ResellerDashboard() {
                           </div>
                           <div className="flex flex-col items-end gap-1.5 shrink-0">
                             <p className="text-[11px] font-semibold" style={{ color: out ? "#ef4444" : low ? "#fb923c" : "#94a3b8" }}>
-                              {out ? "Out of stock" : `${pl.stock} keys left`}
+                              {out ? t("outOfStock") : t("keysLeft", { n: pl.stock })}
                             </p>
                             <button
                               type="button"
@@ -342,18 +350,18 @@ function ResellerDashboard() {
                               className="font-bold text-xs px-5 py-2 rounded-lg transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
                               style={goldBtn}
                             >
-                              Buy Now
+                              {t("buyNow")}
                             </button>
                           </div>
                         </div>
                       );
                     })}
-                    {p.plans.length === 0 && <div className="text-center py-4 text-xs text-slate-500">No plans yet.</div>}
+                    {p.plans.length === 0 && <div className="text-center py-4 text-xs text-slate-500">{t("noPlans")}</div>}
                   </div>
                 </div>
               );
             })}
-            {filtered.length === 0 && <div className="text-center py-12 text-sm text-gray-500">No products found.</div>}
+            {filtered.length === 0 && <div className="text-center py-12 text-sm text-gray-500">{t("noProducts")}</div>}
           </div>
         </>
       )}
@@ -363,7 +371,7 @@ function ResellerDashboard() {
           <div className="relative mb-1">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input
-              placeholder="Search by product name or key..."
+              placeholder={t("searchOrders")}
               value={orderSearch}
               onChange={(e) => setOrderSearch(e.target.value)}
               className="w-full h-11 pl-10 pr-4 rounded-xl text-sm outline-none"
@@ -383,11 +391,11 @@ function ResellerDashboard() {
                   <div className="flex items-center gap-2 mb-0.5">
                     <span className="text-[10px] font-mono-num text-zinc-500">#{o.id}</span>
                     <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-1.5 py-px rounded" style={{ background: "rgba(0,212,170,0.10)", color: "#00d4aa", border: "1px solid rgba(0,212,170,0.25)" }}>
-                      <span className="w-1 h-1 rounded-full" style={{ background: "#00d4aa" }} /> Completed
+                      <span className="w-1 h-1 rounded-full" style={{ background: "#00d4aa" }} /> {t("completed")}
                     </span>
                   </div>
                   <div className="text-sm font-bold text-white truncate">{o.productName}</div>
-                  <div className="text-[10px] text-zinc-500 mt-0.5">{o.durationDays} days · {fmtDate(o.createdAt)}</div>
+                  <div className="text-[10px] text-zinc-500 mt-0.5">{o.durationDays} {t("days")} · {fmtDate(o.createdAt)}</div>
                 </div>
                 <div className="text-sm font-bold font-mono-num shrink-0" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
@@ -400,17 +408,18 @@ function ResellerDashboard() {
               </div>
             </div>
           ))}
-          {myOrders.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">No orders yet.</div>}
+          {myOrders.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">{t("noOrders")}</div>}
         </div>
       )}
 
       {tab === "subs" && me.canCreateSubseller && (
         <>
           <div className="flex justify-between items-center mb-4">
-            <div className="text-sm text-gray-400">{subSellers.length} sub-seller{subSellers.length === 1 ? "" : "s"}</div>
+            <div className="text-sm text-gray-400">{t(subSellers.length === 1 ? "subSellerCount" : "subSellerCountPlural", { n: subSellers.length })}</div>
             <button onClick={addSub} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>
-              <Plus className="w-3.5 h-3.5" /> Add Sub-seller
+              <Plus className="w-3.5 h-3.5" /> {t("addSubSeller")}
             </button>
+
           </div>
           <div className="space-y-2 mb-6">
             {subSellers.map((s) => (
@@ -423,7 +432,7 @@ function ResellerDashboard() {
                   <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(s.balance)}</div>
                   <button
                     onClick={() => {
-                      const amt = parseFloat(prompt("Top-up amount?") ?? "0");
+                      const amt = parseFloat(prompt(t("promptTopUp")) ?? "0");
                       if (!amt || amt <= 0 || amt > me.balance) return;
                       setState((st) => ({
                         ...st,
@@ -440,15 +449,15 @@ function ResellerDashboard() {
                     }}
                     className="text-[10px] font-bold uppercase tracking-widest mt-1 hover:underline" style={{ color: "#60a5fa" }}
                   >
-                    Top up
+                    {t("topUp")}
                   </button>
                 </div>
               </div>
             ))}
-            {subSellers.length === 0 && <div className="text-center py-12 text-sm text-gray-500">No sub-sellers yet.</div>}
+            {subSellers.length === 0 && <div className="text-center py-12 text-sm text-gray-500">{t("noSubSellers")}</div>}
           </div>
 
-          <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Sub-seller Sales</h2>
+          <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">{t("subSellerSales")}</h2>
           <div className="space-y-2">
             {subOrders.map((o) => (
               <div key={o.id} className="rounded-xl p-3 flex items-center justify-between" style={surface as React.CSSProperties}>
@@ -459,17 +468,17 @@ function ResellerDashboard() {
                 <div className="text-sm font-black" style={{ color: "#00d4aa" }}>{fmt(o.price)}</div>
               </div>
             ))}
-            {subOrders.length === 0 && <div className="text-center py-8 text-sm text-gray-500">No sub-seller orders.</div>}
+            {subOrders.length === 0 && <div className="text-center py-8 text-sm text-gray-500">{t("noSubOrders")}</div>}
           </div>
         </>
       )}
 
       {tab === "txns" && (
         <div className="space-y-2">
-          {myTxns.map((t) => {
-            const credit = t.type === "credit";
+          {myTxns.map((tx) => {
+            const credit = tx.type === "credit";
             return (
-              <div key={t.id} className="rounded-xl p-3 flex items-center gap-3" style={surface as React.CSSProperties}>
+              <div key={tx.id} className="rounded-xl p-3 flex items-center gap-3" style={surface as React.CSSProperties}>
                 <div
                   className="shrink-0 w-9 h-9 rounded-lg inline-flex items-center justify-center"
                   style={{
@@ -480,16 +489,17 @@ function ResellerDashboard() {
                   <ArrowDownCircle className="w-4 h-4" style={{ color: credit ? "#00d4aa" : "#ef4444", transform: credit ? "rotate(180deg)" : "none" }} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-zinc-200 truncate">{t.note}</div>
-                  <div className="text-[10px] text-zinc-500 mt-0.5">{fmtDate(t.createdAt)}</div>
+                  <div className="text-xs font-semibold text-zinc-200 truncate">{tx.note}</div>
+                  <div className="text-[10px] text-zinc-500 mt-0.5">{fmtDate(tx.createdAt)}</div>
                 </div>
                 <div className="text-sm font-bold font-mono-num shrink-0" style={{ color: credit ? "#00d4aa" : "#fca5a5" }}>
-                  {credit ? "+" : "−"}{fmt(t.amount)}
+                  {credit ? "+" : "−"}{fmt(tx.amount)}
                 </div>
               </div>
             );
           })}
-          {myTxns.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">No transactions yet.</div>}
+          {myTxns.length === 0 && <div className="text-center py-12 text-sm text-zinc-500">{t("noTxns")}</div>}
+
         </div>
       )}
 
@@ -501,11 +511,12 @@ function ResellerDashboard() {
           const unit = priceFor(confirm.plan);
           const total = +(unit * safeQty).toFixed(2);
           return (
-            <Modal onClose={() => { setConfirm(null); setQty(1); }} title="Confirm Order">
+            <Modal onClose={() => { setConfirm(null); setQty(1); }} title={t("confirmOrder")}>
               <p className="text-xs text-gray-400 -mt-2 mb-4">{confirm.product.name} · {confirm.plan.label}</p>
               <div className="rounded-2xl p-4 mb-4" style={{ background: "rgba(15,23,42,0.6)", border: "1px solid #1e293b" }}>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Quantity</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{t("quantity")}</span>
+
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -536,26 +547,27 @@ function ResellerDashboard() {
                 </div>
                 {!me.hidePrices && (
                   <div className="flex items-center justify-between text-sm pt-3" style={{ borderTop: "1px solid #1e293b" }}>
-                    <span className="text-slate-300">Price × {safeQty}</span>
+                    <span className="text-slate-300">{t("priceX", { n: safeQty })}</span>
                     <span className="text-white font-bold font-mono-num">{fmt(total)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between text-sm mt-2">
-                  <span className="text-slate-300">Your Balance</span>
+                  <span className="text-slate-300">{t("yourBalance")}</span>
                   <span className="font-bold font-mono-num" style={{ color: "#facc15" }}>{fmt(me.balance)}</span>
                 </div>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => { setConfirm(null); setQty(1); }} className="flex-1 h-11 rounded-xl text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>Cancel</button>
-                <button onClick={() => buy(confirm.product, confirm.plan)} className="flex-1 h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Buy {safeQty} Key{safeQty > 1 ? "s" : ""}</button>
+                <button onClick={() => { setConfirm(null); setQty(1); }} className="flex-1 h-11 rounded-xl text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>{t("cancel")}</button>
+                <button onClick={() => buy(confirm.product, confirm.plan)} className="flex-1 h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>{t(safeQty > 1 ? "buyKeys" : "buyKey", { n: safeQty })}</button>
               </div>
+
             </Modal>
           );
         })()
       )}
 
       {lastKeys && lastKeys.length > 0 && (
-        <Modal onClose={() => setLastKeys(null)} title={`Order Complete${lastKeys.length > 1 ? ` (${lastKeys.length} keys)` : ""}`}>
+        <Modal onClose={() => setLastKeys(null)} title={lastKeys.length > 1 ? t("orderCompleteN", { n: lastKeys.length }) : t("orderComplete")}>
           <div className="space-y-2 mb-3 max-h-[50vh] overflow-y-auto">
             {lastKeys.map((k, i) => (
               <div key={i} className="rounded-xl p-3 flex items-center justify-between gap-2" style={{ background: "#0d1117", border: "1px solid rgba(0,212,170,0.3)" }}>
@@ -567,22 +579,24 @@ function ResellerDashboard() {
             ))}
           </div>
           {lastKeys.length > 1 && (
-            <button onClick={() => copyText(lastKeys!.join("\n"), "All keys")} className="w-full h-10 rounded-xl text-[11px] font-bold uppercase tracking-widest mb-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>Copy All</button>
+            <button onClick={() => copyText(lastKeys!.join("\n"), tr("allKeysCopied"))} className="w-full h-10 rounded-xl text-[11px] font-bold uppercase tracking-widest mb-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1" }}>{t("copyAll")}</button>
           )}
-          <button onClick={() => setLastKeys(null)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>Done</button>
+          <button onClick={() => setLastKeys(null)} className="w-full h-11 rounded-xl text-xs font-black uppercase tracking-widest" style={goldBtn}>{t("done")}</button>
+
         </Modal>
       )}
 
       {showStatus && (
-        <Modal onClose={() => setShowStatus(false)} title="Live Status">
+        <Modal onClose={() => setShowStatus(false)} title={t("liveStatus")}>
           <div className="flex flex-wrap gap-1.5 mb-3">
             {Object.entries(STATUS_CFG).map(([k, c]) => (
               <span key={k} className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
                 style={{ background: c.bg, color: c.color, border: `1px solid ${c.border}` }}>
-                <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.color }} />{c.label}
+                <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.color }} />{t(c.labelKey)}
               </span>
             ))}
           </div>
+
           <div className="space-y-2 max-h-[60vh] overflow-y-auto">
             {getState().products.map((p) => {
               const cfg = STATUS_CFG[p.status];
@@ -594,7 +608,7 @@ function ResellerDashboard() {
                   </div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
                     style={{ background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: cfg.color }} />{cfg.label}
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: cfg.color }} />{t(cfg.labelKey)}
                   </span>
                 </div>
               );
@@ -604,7 +618,7 @@ function ResellerDashboard() {
       )}
 
       {showAnn && (
-        <Modal onClose={() => setShowAnn(false)} title="Announcements">
+        <Modal onClose={() => setShowAnn(false)} title={t("announcements")}>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto">
             {anns.filter((a) => a.active).map((a) => (
               <div key={a.id} className="rounded-xl p-3" style={{ background: "#0d1117", border: "1px solid rgba(0,212,170,0.2)" }}>
@@ -613,7 +627,7 @@ function ResellerDashboard() {
                 <div className="text-[10px] text-gray-500 mt-2">{fmtDate(a.createdAt)}</div>
               </div>
             ))}
-            {anns.filter((a) => a.active).length === 0 && <div className="text-center py-8 text-sm text-gray-500">No updates.</div>}
+            {anns.filter((a) => a.active).length === 0 && <div className="text-center py-8 text-sm text-gray-500">{t("noUpdates")}</div>}
           </div>
         </Modal>
       )}
