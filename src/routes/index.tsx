@@ -31,7 +31,7 @@ function ResellerLogin() {
     setTimeout(() => {
       const r = getState().resellers.find((x) => x.email === email && x.password === password);
       if (!r) {
-        setError("Invalid credentials. Try demo@nm.com / demo");
+        setError("Invalid email or password.");
         setPending(false);
         return;
       }
