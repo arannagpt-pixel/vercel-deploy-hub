@@ -271,8 +271,10 @@ function ProductsTab() {
 }
 
 function ProductForm({ value, onSave }: { value: Product; onSave: (p: Product) => void }) {
+  const t = useT();
   const [v, setV] = useState(value);
   const upd = <K extends keyof Product>(k: K, val: Product[K]) => setV((x) => ({ ...x, [k]: val }));
+
   return (
     <div className="space-y-3">
       <div className="flex flex-col items-center gap-3">
