@@ -539,7 +539,9 @@ function MiniInput({ label, type = "text", value, onChange }: { label: string; t
 }
 
 function ResellersTab() {
+  const t = useT();
   const resellers = useDemo((s) => s.resellers);
+
   const [edit, setEdit] = useState<Reseller | null>(null);
   const [view, setView] = useState<Reseller | null>(null);
   const blank = (): Reseller => ({ id: 0, username: "", email: "", password: "1234", balance: 0, parentId: null, canCreateSubseller: false, hiddenProductIds: [], hidePrices: false, priceOverrides: {} });
