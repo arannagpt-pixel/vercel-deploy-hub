@@ -52,6 +52,8 @@ function AdminDashboard() {
           { k: "products", label: t("a_products"), icon: Package },
           { k: "resellers", label: t("a_resellers"), icon: Users },
           { k: "announcements", label: t("a_updates"), icon: Bell },
+          { k: "settings", label: "Settings", icon: Settings },
+
 
         ].map(({ k, label, icon: Icon }) => (
 
